@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bé học chữ">
+<meta name="theme-color" content="#ffcc29">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <title>Bé học chữ</title>
 <meta name="claude:search" content="Ứng dụng học chữ cái tiếng Việt cho trẻ 4–8 tuổi. Bé xem bảng 29 chữ cái có hình và nghe giọng đọc thu sẵn, chơi tìm chữ, tập tô chữ bằng ngón tay, ghép chữ thành từ và thi đấu tìm chữ nhanh với bạn bè qua mã phòng. Nhiều bé dùng chung một máy, mỗi bé có tên và sao riêng. Giao diện vàng nắng, chữ to, nút lớn, có sao thưởng. A Vietnamese alphabet learning game for kids with tracing and spelling.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,11 +28,11 @@ header{background:var(--sun);padding-block:18px 0;position:relative;overflow:hid
 .hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hd svg{width:84px;height:84px;flex:none}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:800}
-.hd p{margin:2px 0 0;color:light-dark(#5b4a10,#d6cdf3);font-weight:500}
+.hd p{margin:2px 0 0;color:#5b4a10;color:light-dark(#5b4a10,#d6cdf3);font-weight:500}
 .tt{flex:1 1 220px}
-.stars{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:30px;padding:6px 16px;font-weight:800;font-size:24px;box-shadow:0 4px 0 light-dark(#e0a800,#241f45)}
+.stars{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:30px;padding:6px 16px;font-weight:800;font-size:24px;box-shadow:0 4px 0 #e0a800;box-shadow:0 4px 0 light-dark(#e0a800,#241f45)}
 .stars svg{width:30px;height:30px}
-.me{display:flex;align-items:center;gap:8px;border-radius:30px;padding:4px 16px 4px 6px;font-weight:800;font-size:20px;box-shadow:0 4px 0 light-dark(#e0a800,#241f45)}
+.me{display:flex;align-items:center;gap:8px;border-radius:30px;padding:4px 16px 4px 6px;font-weight:800;font-size:20px;box-shadow:0 4px 0 #e0a800;box-shadow:0 4px 0 light-dark(#e0a800,#241f45)}
 .me .av{font-size:32px;line-height:1}.me svg{width:26px;height:26px}
 .ov{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:8;padding:16px}
 .ov[hidden]{display:none}
@@ -56,11 +61,11 @@ input:focus-visible{outline:4px solid var(--sky)}
 .rank div:first-child{background:#ffcc29;color:#26213d}
 .rank b{margin-left:auto}
 .opts button.ok2{outline:5px solid #17b3a3}.opts button.no2{opacity:.35}
-.age{display:flex;gap:6px;background:light-dark(#ffe58a,#2b2452);padding:5px;border-radius:22px}
+.age{display:flex;gap:6px;background:#ffe58a;background:light-dark(#ffe58a,#2b2452);padding:5px;border-radius:22px}
 .age button{box-shadow:none;background:transparent;min-height:44px;padding:4px 14px}
-.age button[aria-pressed=true]{background:var(--card);box-shadow:0 3px 0 light-dark(#e0a800,#1a1535)}
+.age button[aria-pressed=true]{background:var(--card);box-shadow:0 3px 0 #e0a800;box-shadow:0 3px 0 light-dark(#e0a800,#1a1535)}
 nav{max-width:1240px;margin:16px auto 0;display:flex;gap:8px;overflow-x:auto;padding-bottom:0}
-nav button{flex:none;border-radius:20px 20px 0 0;box-shadow:none;background:light-dark(#ffe17a,#30285c);font-weight:700;font-size:19px;padding:10px 22px}
+nav button{flex:none;border-radius:20px 20px 0 0;box-shadow:none;background:#ffe17a;background:light-dark(#ffe17a,#30285c);font-weight:700;font-size:19px;padding:10px 22px}
 nav button[aria-selected=true]{background:var(--bg)}
 main{max-width:1240px;margin:auto;padding-block:22px 40px}
 section[hidden]{display:none}
@@ -92,7 +97,7 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
 .msg{min-height:34px;font-size:22px;font-weight:700;margin-top:12px}
 .wr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 @media(max-width:820px){.wr{grid-template-columns:minmax(0,1fr)}}
-.pad{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:auto;border-radius:28px;background:light-dark(#fffdf4,#211d3c);box-shadow:inset 0 0 0 4px var(--line);touch-action:none}
+.pad{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:auto;border-radius:28px;background:#fffdf4;background:light-dark(#fffdf4,#211d3c);box-shadow:inset 0 0 0 4px var(--line);touch-action:none}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%}
 .side{display:flex;flex-direction:column;gap:10px;min-width:220px}
 .side .lt{font-size:96px}
@@ -108,6 +113,16 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
 .note{font-size:14px;color:var(--soft);margin-top:10px}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#toast.s{transform:translate(-50%,-50%) scale(1)}}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff7dc;--ink:#26213d;--soft:#6b6386;--sun:#ffcc29;--card:#fff;--line:#f1dfa6}}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+button,.slots span{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:600px){
+header{padding-top:10px}.hd{gap:8px 10px}.hd svg{width:56px;height:56px}.hd p{font-size:14px;line-height:1.3}
+.tt{flex:1 1 180px}h1{font-size:32px}.me{font-size:17px;padding:2px 12px 2px 4px}.me .av{font-size:26px}.me svg{width:22px;height:22px}
+.age button{padding:4px 10px;font-size:15px}nav{margin-top:10px;gap:5px}nav button{font-size:16px;padding:8px 13px}
+main{padding-top:14px}.big{padding:12px}.side .lt{display:none}.pic{font-size:72px}.lt{font-size:104px}.opts{gap:10px}}
 </style>
 </head>
 <body>
@@ -255,12 +270,16 @@ S.stars=prof().s|0;
 const WORD={};L.forEach((l,i)=>WORD[l[2].toLowerCase()]='w'+i);
 ['gấu','thỏ','nhà','cây','bướm','chuối','trăng','đèn','ngựa'].forEach((w,i)=>WORD[w]='w'+(29+i));
 const GOOD='w38',RETRY='w39';
-const clips={},clip=k=>clips[k]||(clips[k]=new Audio(`audio/${k}.mp3`));
+// iPhone/iPad: Safari chỉ cho phát bằng thẻ audio đã được chạm mở, nên dùng chung một thẻ
+const au=new Audio();au.preload='auto';let unlocked=false;
 let q=[],cur=null,ac=null;
 const chime=()=>{try{ac=ac||new AudioContext();const t=ac.currentTime;[784,1047,1319].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.18,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.35);o.connect(g).connect(ac.destination);o.start(t+i*.09);o.stop(t+i*.09+.4)})}catch(e){}};
 const next=()=>{const k=q.shift();cur=null;if(!k)return;if(k==='chime'){chime();setTimeout(next,420);return}
- cur=clip(k);try{cur.currentTime=0}catch(e){}cur.onended=next;cur.play().catch(()=>{})};
-const play=(...ks)=>{if(cur){cur.onended=null;cur.pause()}q=ks.filter(Boolean);next()};
+ cur=au;au.src=`audio/${k}.mp3`;au.onended=next;au.play().catch(()=>{})};
+const play=(...ks)=>{au.muted=false;if(cur){cur.onended=null;cur.pause()}q=ks.filter(Boolean);next()};
+const unlock=()=>{if(unlocked)return;unlocked=true;try{ac=ac||new AudioContext();ac.resume()}catch(e){}
+ if(!cur){au.muted=true;au.src='audio/w38.mp3';const done=()=>{if(!cur)au.pause();au.muted=false};au.play().then(done,done)}};
+addEventListener('touchend',unlock,true);addEventListener('click',unlock,true);
 const word=w=>WORD[w.toLowerCase()];
 
 const save=()=>{const me=prof();me.s=S.stars;P.cur=me.id;$('st').textContent=S.stars;$('meA').textContent=me.a;$('meN').textContent=me.n;try{localStorage.setItem('bhc-profiles',JSON.stringify(P))}catch(e){}};
