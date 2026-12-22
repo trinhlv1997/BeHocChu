@@ -224,8 +224,8 @@ for(const p of BHC.packs){if(!BHC.SUBS.some(s=>s.id===p.sub))errors.push('chươ
   const add=(k,ty,f)=>l.gens.push({k,ty,f}),own=BHC.types[p.k];if(own)own(l,add,H);else{KIND[p.k](l,add);if(p.k!=='math')common(l,add)}
   if(by[l.id])err(l,'trùng mã bài');if(!l.n||!l.hi)err(l,'thiếu tên hoặc lời giới thiệu');if(!own&&new Set(l.gens.map(g=>g.k)).size<3&&p.k!=='math')err(l,'quá ít câu hỏi');by[l.id]=l;list.push(l);u.les.push(l);
   // chọn câu: đổi dạng liên tục, tránh câu vừa gặp
-  l.make=({seen=[],types=[],only,noTrace,calm}={})=>{let gs=l.gens.filter(g=>(!only||g.k===only)&&!(noTrace&&g.ty==='trace')&&!(!only&&!own&&g.ty==='mem')&&!(calm&&['mem','maze','jig','copy','mirror','sudo','paint','sketch'].includes(g.ty)));if(!gs.length)gs=l.gens;let q,g;for(let i=0;i<60;i++){const ty=uniq(gs.map(x=>x.ty)),un=ty.filter(t=>!types.slice(-Math.min(3,ty.length-1)||types.length).includes(t)),t=any(un.length&&i<40?un:ty);g=any(gs.filter(x=>x.ty===t));q=g.f();if((!q.need||has(q.need))&&!seen.includes(q.key))break;if(q.need&&!has(q.need))q=null}
-   if(!q||q.need&&!has(q.need)){for(let i=0;i<80;i++){g=any(gs);q=g.f();if(!q.need||has(q.need))break;q=null}if(!q){g=l.gens.find(x=>{const y=x.f();return!y.need||has(y.need)});q=g.f()}}
+  l.make=({seen=[],types=[],only,noTrace,calm}={})=>{let gs=l.gens.filter(g=>(!only||g.k===only)&&!(noTrace&&g.ty==='trace')&&!(!only&&!own&&g.ty==='mem')&&!(calm&&['mem','maze','jig','copy','mirror','sudo','paint','sketch'].includes(g.ty)));if(!gs.length)gs=l.gens;let q,g;for(let i=0;i<60;i++){const ty=uniq(gs.map(x=>x.ty)),un=ty.filter(t=>!types.slice(-Math.min(3,ty.length-1)||types.length).includes(t)),t=any(un.length&&i<40?un:ty);g=any(gs.filter(x=>x.ty===t));q=g.f();if((!q.need||has(q.need,q.say))&&!seen.includes(q.key))break;if(q.need&&!has(q.need,q.say))q=null}
+   if(!q||q.need&&!has(q.need,q.say)){for(let i=0;i<80;i++){g=any(gs);q=g.f();if(!q.need||has(q.need,q.say))break;q=null}if(!q){g=l.gens.find(x=>{const y=x.f();return!y.need||has(y.need,y.say)});q=g.f()}}
    if(l.keep&&g.ty==='bank')q.keep=l.keep;return{...q,kn:g.k,ty:g.ty}}}}
 BHC.shuf=shuf;
 return{list,by,units,errors,txt,free:(k,o)=>BHC.free(k,o,H)}};
