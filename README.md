@@ -19,9 +19,13 @@
 - `js/registry.js` danh sách môn và mức. `js/qgen.js` tạo câu hỏi từ nội dung. `js/logic.js` câu tư duy, tranh tô màu, tranh tập vẽ. `js/sound.js` nhạc cụ do máy tạo. `js/play.js` các khung câu hỏi. `js/games.js` tám trò chơi: cho thú ăn, đi chợ, tìm từ ẩn, robot tìm sao, nhớ nhạc, tinh mắt, cờ ca-rô, ô ăn quan. `js/world.js` bản đồ môn, bài học, ôn tập, trò chơi, thành tích, báo cáo. `css/world.css` giao diện.
 - Ôn tập: câu trả lời sai được ghi theo từng kiến thức, hỏi lại từ ngày hôm sau cho tới khi trả lời đúng đủ số lần. Bài đã học được nhắc lại sau 1, 3, 7, 14, 30 ngày.
 
+## Truyện trước khi ngủ
+
+- `content/ngu.js` lời truyện, `audio/t/*.mp3` mỗi truyện một tệp, `content/ngu-gio.js` độ dài và mốc từng đoạn, `js/bed.js` màn hình nghe. Đổi lời thì thu lại tệp và cập nhật mốc. Thay tệp mà giữ nguyên tên thì đổi tên kho `giong-1` trong `sw.js`.
+
 ## Phát hành bản mới
 
 1. Sửa hoặc thêm bài, chạy `node tools/check.js`, phải ra `0 lỗi`.
-2. Mở `sw.js`, tăng số trong `bhc-v5` lên một đơn vị.
+2. Mở `sw.js`, tăng số trong `bhc-v6` lên một đơn vị.
 3. Đẩy lên nhánh `main`. GitHub Pages tự cập nhật sau một, hai phút.
 4. Máy đã cài sẽ nhận bản mới ở lần mở có mạng. Tiến độ của bé nằm trong trình duyệt nên không mất.

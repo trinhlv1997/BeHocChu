@@ -339,6 +339,7 @@ nav button:nth-child(n){font-size:19px;letter-spacing:0}
  <section id="lx" hidden><div id="wlQ"></div></section>
  <section id="wg" hidden><button class="bk" data-t="play">‹ Trò chơi</button><h2 id="wgH"></h2><div id="gmB"></div></section>
  <section id="wa" hidden><div id="waQ"></div></section>
+ <section id="zz" hidden><button class="bk" data-t="home">‹ Trang chủ</button><h2>Truyện trước khi ngủ</h2><div id="zzQ"></div></section>
 
  <section id="play" hidden><h2>Trò chơi</h2><h3 class="hh">Phiêu lưu và thi tài</h3><div class="hub"><button class="c0" id="t-map" data-t="map"><b aria-hidden="true">⚑</b><span>Hành trình<small>25 màn, 5 cảnh</small></span></button><button class="c1" id="t-race" data-t="race"><b aria-hidden="true">2</b><span>Thi đấu<small>Đua cùng bạn, có toán và tiếng Việt</small></span></button><button class="c1" data-g="caro"><b aria-hidden="true">❌</b><span>Cờ ca-rô<small>Với máy hoặc hai người</small></span></button><button class="c2" data-g="quan"><b aria-hidden="true">🪨</b><span>Ô ăn quan<small>Trò dân gian, hai người</small></span></button></div><h3 class="hh">Chữ và số</h3><div class="hub"><button class="c1" data-g="bal"><b aria-hidden="true">🎈</b><span>Bắt bóng<small>Chữ, số, phép tính</small></span></button><button class="c4" data-g="feed"><b aria-hidden="true">🐻</b><span>Cho thú ăn<small>Đếm và chia đều</small></span></button><button class="c2" data-g="shop"><b aria-hidden="true">🛒</b><span>Đi chợ<small>Trả đúng số tiền</small></span></button><button class="c1" data-g="word"><b aria-hidden="true">🔎</b><span>Tìm từ ẩn<small>Chữ và từ trong bảng</small></span></button></div><h3 class="hh">Trí nhớ và tư duy</h3><div class="hub"><button class="c2" data-g="mem"><b aria-hidden="true">🃏</b><span>Lật thẻ<small>Tìm cặp giống nhau</small></span></button><button class="c4" data-g="robot"><b aria-hidden="true">🤖</b><span>Robot tìm sao<small>Xếp lệnh dẫn đường</small></span></button><button class="c3" data-g="simon"><b aria-hidden="true">🎶</b><span>Nhớ nhạc<small>Nghe rồi bấm lại</small></span></button><button class="c0" data-g="odd"><b aria-hidden="true">👀</b><span>Tinh mắt<small>Tìm hình khác biệt</small></span></button><button class="c4" data-g="maze"><b aria-hidden="true">🌀</b><span>Mê cung<small>Tìm đường tới cờ</small></span></button><button class="c3" data-g="jig"><b aria-hidden="true">🧩</b><span>Ghép tranh<small>Từ 4 đến 16 mảnh</small></span></button></div><h3 class="hh">Sáng tạo</h3><div class="hub"><button class="c0" data-g="paint"><b aria-hidden="true">🎨</b><span>Tô màu<small>8 bức tranh</small></span></button><button class="c2" data-g="draw"><b aria-hidden="true">🖌️</b><span>Bảng vẽ<small>Vẽ theo ý thích</small></span></button><button class="c4" data-g="piano"><b aria-hidden="true">🎹</b><span>Đàn phím<small>Tự chơi hoặc theo bài</small></span></button></div></section>
 
@@ -451,6 +452,7 @@ nav button:nth-child(n){font-size:19px;letter-spacing:0}
  </form>
 </div></div>
 <div class="ov" id="par" hidden><div class="dlg" role="dialog" aria-modal="true" aria-label="Góc phụ huynh" id="parB"></div></div>
+<div id="zP" role="dialog" aria-modal="true" aria-labelledby="zH" hidden><button id="zC">‹ Đóng</button><div id="zE" aria-hidden="true"></div><h2 id="zH"></h2><p id="zX"></p><div class="zS" aria-hidden="true"><div id="zF"></div></div><div class="zK"><button id="zL" aria-label="Truyện trước">⏮</button><button id="zB" aria-label="Nghe">▶</button><button id="zR" aria-label="Truyện sau">⏭</button></div><p id="zN" aria-live="polite"></p><button id="zV" tabindex="-1" aria-label="Chạm để sáng lên"></button></div>
 <div class="ov" id="nap" hidden><div class="dlg" role="dialog" aria-modal="true" aria-label="Nghỉ một chút" id="napB"></div></div>
 <div id="toast" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffb400" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="tT">Giỏi lắm!</span></div>
 
@@ -475,6 +477,9 @@ nav button:nth-child(n){font-size:19px;letter-spacing:0}
 <script src="js/sound.js"></script>
 <script src="js/play.js"></script>
 <script src="js/games.js"></script>
+<script src="content/ngu.js"></script>
+<script src="content/ngu-gio.js"></script>
+<script src="js/bed.js"></script>
 <script src="js/world.js"></script>
 <script>
 {
@@ -543,11 +548,11 @@ const cheer=(extra=[],star=true)=>{if(star)S.stars++;save();const m=CHEER[rnd(CH
 const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
 
 // tabs
-let X=null;// phần học theo môn, xem js/world.js
-const SEC=['home','prac','play','road','map','abc','find','write','spell','math','rid','race','ws','lx','wg','wa'],GP={ws:'home',lx:'home',wg:'play',abc:'prac',find:'prac',write:'prac',spell:'prac',math:'prac',rid:'prac',map:'play',race:'play'};
+let X=null,Z=null;// phần học theo môn, xem js/world.js
+const SEC=['home','prac','play','road','map','abc','find','write','spell','math','rid','race','ws','lx','wg','wa','zz'],GP={ws:'home',zz:'home',lx:'home',wg:'play',abc:'prac',find:'prac',write:'prac',spell:'prac',math:'prac',rid:'prac',map:'play',race:'play'};
 const tab=t=>{if(!SEC.includes(t))t='home';S.tab=t;for(const x of SEC)$(x).hidden=x!==t;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===(GP[t]||t));
- hush();if(t==='home')drawHome();if(t==='road'&&!RD)drawRoad();if(t==='map'&&!J)drawJ();if(['find','math','rid'].includes(t)&&!$(t+'Q').dataset.on)ask(t);if(t==='write')sizePad();if(t==='race')rRender();X?.show(t);
- if(GP[t]&&!/^(ws|wg|lx)$/.test(t)&&t!=='abc'&&t!=='write'&&t!=='race')stopD();else nap()};
+ hush();if(t==='home')drawHome();if(t==='road'&&!RD)drawRoad();if(t==='map'&&!J)drawJ();if(['find','math','rid'].includes(t)&&!$(t+'Q').dataset.on)ask(t);if(t==='write')sizePad();if(t==='race')rRender();X?.show(t);if(t==='zz')Z?.show();else Z?.stop();
+ if(t==='zz')return;if(GP[t]&&!/^(ws|wg|lx)$/.test(t)&&t!=='abc'&&t!=='write'&&t!=='race')stopD();else nap()};
 for(const b of document.querySelectorAll('nav button,.hub button,.bk'))b.onclick=()=>{const t=b.dataset.t;if(b.dataset.g)return X.game(b.dataset.g);if(t==='road'&&S.tab==='road'&&!RD){VG=null;drawRoad()}
  tab(t);if(innerHeight<=500||(innerWidth<=600&&GP[t]&&!['map','abc'].includes(t)))document.querySelector('nav').scrollIntoView({block:'start'});else if(b.closest('.hub,.bk'))scrollTo(0,0)};
 
@@ -781,7 +786,7 @@ const drawHome=()=>{if(!X)return;const h=X.home(),p=prof(),d=seeDy(dk()),du=due(
  T.push({k:'m',done:(d.m|0)>0,t:mp!=null?`Hành trình: ${SCENES[mp/5|0].n}`:'Giải câu đố vui',s:(d.m|0)>0?'Đã chơi hôm nay':mp!=null?`Màn ${mp%5+1}: ${STEP[mp%5][1]}`:'Trả lời đúng 5 câu'});
  const f=T.findIndex(x=>!x.done),all=f<0,wd=(new Date().getDay()+6)%7;
  $('homeQ').innerHTML=`<div class="hi"><span class="av">${esc(p.a)}</span><div><h2>${all?`${esc(p.n)} giỏi quá!`:`Chào ${esc(p.n)}!`}</h2><p>${all?'Xong việc hôm nay rồi. Bé nghỉ mắt hoặc chơi thêm nhé.':'Hôm nay mình làm lần lượt nhé.'}${mins?` Đã học ${mins} phút.`:''}</p></div></div>
- ${h.n?`<button class="hero2" data-id="${h.n.id}"><span class="em">${h.n.txtE&&h.n.k!=='tone'?h.n.txtE:h.n.e}</span><span><small>Tiếp tục học · ${BHC.SUBS.find(s=>s.id===h.n.sub).n}</small><b>${h.n.n}</b></span></button>`:''}<h3>Nhiệm vụ hôm nay</h3><div class="todo">${T.map((x,i)=>`<button data-k="${x.k}" class="${x.done?'ok1':i===f?'go1':''}"><i>${x.done?'<svg viewBox="0 0 24 24" width="28" height="28" aria-label="Xong"><path d="M5 13l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>':i+1}</i><span>${x.t}<small>${x.s}</small></span></button>`).join('')}</div>
+ ${h.n?`<button class="hero2" data-id="${h.n.id}"><span class="em">${h.n.txtE&&h.n.k!=='tone'?h.n.txtE:h.n.e}</span><span><small>Tiếp tục học · ${BHC.SUBS.find(s=>s.id===h.n.sub).n}</small><b>${h.n.n}</b></span></button>`:''}${(h=>h>=19||h<4)(new Date().getHours())?'<button class="hero2 ngu" data-t="zz"><span class="em" aria-hidden="true">🌙</span><span><small>Tối rồi, mình nghỉ thôi</small><b>Nghe truyện trước khi ngủ</b></span></button>':''}<h3>Nhiệm vụ hôm nay</h3><div class="todo">${T.map((x,i)=>`<button data-k="${x.k}" class="${x.done?'ok1':i===f?'go1':''}"><i>${x.done?'<svg viewBox="0 0 24 24" width="28" height="28" aria-label="Xong"><path d="M5 13l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>':i+1}</i><span>${x.t}<small>${x.s}</small></span></button>`).join('')}</div>
  <p class="hint">${h.bonus}</p>${h.tiles}${h.week}
  <div class="wk" aria-hidden="true">${['T2','T3','T4','T5','T6','T7','CN'].map((n,i)=>`<div class="${act(seeDy(dk(i-wd)))?'d':''} ${i===wd?'t':''}">${n}</div>`).join('')}</div><p class="hint">${st>1?`Bé đã học ${st} ngày liền!`:'Mỗi ngày học một ít, bé sẽ nhớ lâu hơn.'}</p>`};
 $('homeQ').onclick=e=>{const c=e.target.closest('button');if(c&&!c.dataset.k)return X.homeClick(c);const b=e.target.closest('.todo button');if(!b)return;const k=b.dataset.k;
@@ -804,7 +809,7 @@ CF={v:1,br:20,lim:0,fx:1,vo:1,sp:.85,vn:''};try{const c=JSON.parse(localStorage.
 pickV();try{speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}
 const saveCF=()=>{try{localStorage.setItem('bhc-config',JSON.stringify(CF))}catch(e){}};
 let last=Date.now(),sit=0,bonus=0,tk=0;for(const ev of ['pointerdown','keydown'])addEventListener(ev,()=>{last=Date.now()},true);
-setInterval(()=>{if(document.hidden||Date.now()-last>90000||!$('par').hidden||!$('nap').hidden)return;dy().s=(dy().s|0)+5;sit+=5;if(++tk%4===0)save()},5000);
+setInterval(()=>{if(document.hidden||S.tab==='zz'||Date.now()-last>90000||!$('par').hidden||!$('nap').hidden)return;dy().s=(dy().s|0)+5;sit+=5;if(++tk%4===0)save()},5000);
 addEventListener('visibilitychange',()=>{if(document.hidden){save();hush()}else if(S.tab==='home')drawHome()});
 const nap=()=>{if(!CF.br||sit<CF.br*60||!$('nap').hidden)return;sit=0;setTimeout(()=>{hush();let n=20;$('nap').hidden=false;const f=()=>{$('napB').innerHTML=`<h2>Nghỉ mắt một chút!</h2><p class="hint">Bé nhìn ra xa, chớp mắt và vươn vai nhé.</p><div class="n">${n}</div>`;if(n--<=0){clearInterval(t);$('nap').hidden=true}};const t=setInterval(f,1000);f()},50)};
 const left=()=>CF.lim?CF.lim*60+bonus-(seeDy(dk()).s|0):1;
@@ -972,6 +977,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
 
 // phần học theo môn, trò chơi, thành tích
 const toast=t=>{$('tT').textContent=t;const e=$('toast');e.classList.remove('s');void e.offsetWidth;e.classList.add('s')};
+Z=BHC.bed({$,esc,quiet:()=>{hush();play()}});
 X=BHC.app({$,S,L,AV,prof,me,save,esc,play,cheer,shake,STAR,tab,stopD,nap,hush,dk,dy,seeDy,act,mark,streak,tally,int,obj,rnd,shuf,word,toast,gr:grOf,rec,canSay,sayAll,voice:l=>{if(!vv||!ve)pickV();return l==='en'?ve:vv},voices,setV:(k,v)=>{CF[k]=v;saveCF();pickV()},cf:()=>CF,ac:()=>{try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume()}catch(e){}return ac},
  changed:()=>{R.nr?.presence({n:prof().n,a:prof().a}).catch(()=>{})},par:openPar,oldDue:()=>due().length,oldRv:()=>{VG=null;tab('road');startRv()},oldDone:()=>gd(grOf()).l.filter(v=>(v|0)>0).length});
 
