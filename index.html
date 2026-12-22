@@ -123,6 +123,71 @@ header{padding-top:10px}.hd{gap:8px 10px}.hd svg{width:56px;height:56px}.hd p{fo
 .tt{flex:1 1 180px}h1{font-size:32px}.me{font-size:17px;padding:2px 12px 2px 4px}.me .av{font-size:26px}.me svg{width:22px;height:22px}
 .age button{padding:4px 10px;font-size:15px}nav{margin-top:10px;gap:5px}nav button{font-size:16px;padding:8px 13px}
 main{padding-top:14px}.big{padding:12px}.side .lt{display:none}.pic{font-size:72px}.lt{font-size:104px}.opts{gap:10px}}
+/* bố cục theo màn hình */
+.pad{max-width:min(520px,max(260px,100vh - 330px))}
+.pad{max-width:min(520px,max(260px,100dvh - 330px))}
+@media(min-width:700px){
+.abc{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.wr{grid-template-columns:minmax(0,1fr) 230px}
+.wr .side .lt{display:block}
+}
+@media(min-width:700px) and (max-width:1100px){
+.hd{flex-wrap:nowrap}.hd svg{width:68px;height:68px}.hd .me svg{width:24px;height:24px}.tt{flex:1 1 0}h1{font-size:36px}.hd p{font-size:14px;line-height:1.3}
+.age,.me{flex:none}.age button{padding:4px 11px;font-size:16px}
+.abc{gap:18px}.lt{font-size:130px}
+}
+@media(max-width:600px){
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible}
+nav button{font-size:15px;line-height:1.15;padding:7px 2px;border-radius:14px 14px 0 0}
+.age{flex:1 1 auto}.age button{flex:1;white-space:nowrap}.me{flex:none}
+#abc .big{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+#cW,#cS,#abc .row{grid-column:1/-1}#abc .row{margin-top:8px}#cL{white-space:nowrap}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.grid button{min-height:52px;font-size:28px;border-radius:14px}
+.hint{margin-bottom:10px;line-height:1.35;font-size:16px}
+.wr{gap:14px}.side{min-width:0}.join button{white-space:nowrap;padding:6px 14px}
+.code{font-size:36px}.players{margin:8px 0}#rBox .lt{font-size:84px}#rBox .opts button{min-height:92px}
+}
+@media(max-width:350px){.age button{font-size:13px;padding:4px 6px}nav button{font-size:13px}.lt{font-size:88px}.slots span,.tiles button{width:58px}}
+/* điện thoại xoay ngang */
+@media(max-height:500px) and (min-width:560px){
+header{padding-top:6px}.hd{flex-wrap:nowrap}.hd svg{width:40px;height:40px}.hd .me svg{width:20px;height:20px}.hd p{display:none}h1{font-size:26px;white-space:nowrap}
+.tt{flex:1 1 0}.age button,.me{font-size:15px;min-height:44px}.me .av{font-size:24px}
+nav{display:flex;margin-top:4px}nav button{font-size:15px;padding:4px 14px;min-height:44px}
+main{padding-block:10px 20px}h2{font-size:22px;margin-bottom:2px}.hint{margin-bottom:8px;font-size:15px}
+.stage{padding:12px}.lt{font-size:84px}.pic{font-size:56px}.wd{font-size:26px}
+.abc{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}.big{padding:10px}
+#abc .big{display:grid;grid-template-columns:1fr 1fr;align-items:center}#cW,#cS,#abc .row{grid-column:1/-1}#abc .row{margin-top:6px}#cL{white-space:nowrap;font-size:72px}
+.grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.grid button{min-height:44px;font-size:24px;border-radius:12px}
+.opts{margin-top:8px}.opts button{min-height:76px;font-size:44px}.msg{margin-top:6px;min-height:28px;font-size:18px}
+.wr{grid-template-columns:minmax(0,1fr) 220px;gap:14px}.wr .side .lt{display:none}.pad{max-width:max(230px,100vh - 40px);max-width:max(230px,100dvh - 40px)}
+.slots,.tiles{margin-top:8px}.slots span,.tiles button{height:58px;min-height:58px;font-size:34px}.row{margin-top:8px}
+.code{font-size:28px}.players{margin:6px 0}
+}
+.side .row{flex-wrap:nowrap;gap:8px}.side .row button{padding:6px 12px;white-space:nowrap}
+#race.on>h2,#race.on>.hint{display:none}
+#race.on .code{font-size:26px}
+.opts.o4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.opts.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slots{flex-wrap:nowrap;gap:6px}.slots span{flex:1 1 0;max-width:68px;height:68px;font-size:36px}
+.tiles{gap:8px}.tiles button{width:58px;height:62px;font-size:34px}}
+/* màn hình ngang: chữ cần tìm bên trái, đáp án bên phải */
+@media(orientation:landscape) and (min-width:560px) and (max-height:820px){
+#find .stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:6px 18px}
+#find .q{flex-direction:column;gap:8px}#find .opts{margin:0;width:100%;max-width:none}#find .msg{grid-column:1/-1;margin:0}
+#race.on .players{margin:4px 0}#race.on .q .lt{font-size:90px}#race.on .opts{margin-top:8px}
+}
+@media(max-height:500px) and (min-width:560px){
+section>.hint{display:none}section>h2{display:none}.slots span{height:54px}.tiles button{height:54px;min-height:54px}
+#spell .pic{font-size:44px}#race.on .q .lt{font-size:58px}#race.on .opts button{min-height:70px}
+#race.on .code{font-size:18px;display:inline}.pad{max-width:max(220px,100vh - 100px);max-width:max(220px,100dvh - 100px)}
+#race.on .stage>.hint{display:inline;font-size:14px;margin-right:6px}#race.on .players span{padding:2px 12px;font-size:16px}
+}
+@media(max-width:600px){
+.pad{max-width:max(220px,100vh - 410px);max-width:max(220px,100dvh - 410px)}
+#write .stage{padding:12px}#write .hint{display:none}.wr{gap:10px}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side .row,.side .msg{grid-column:1/-1}.side .msg{margin:0;text-align:center}
+}
+@media(max-width:600px) and (max-height:600px){.opts button,#rBox .opts button{min-height:78px;font-size:44px}#find .lt{font-size:80px}.pic{font-size:52px}.hint{font-size:15px}}
 </style>
 </head>
 <body>
@@ -304,7 +369,7 @@ const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.a
 
 // tabs
 const tab=t=>{S.tab=t;for(const b of document.querySelectorAll('nav button')){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on}if(t==='find'&&!fq)newFind();if(t==='write')sizePad();if(t==='race')rRender()};
-for(const b of document.querySelectorAll('nav button'))b.onclick=()=>tab(b.dataset.t);
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{tab(b.dataset.t);if(innerHeight<=500)document.querySelector('nav').scrollIntoView({block:'start'})};
 const setAge=a=>{S.age=a;$('a1').setAttribute('aria-pressed',a===1);$('a2').setAttribute('aria-pressed',a===2);fq=null;if(S.tab==='find')newFind();newSpell(true)};
 $('a1').onclick=()=>setAge(1);$('a2').onclick=()=>setAge(2);
 
@@ -408,10 +473,10 @@ const tick=()=>{const me=R.peers.find(p=>p.sameTab);if(me)R.me=me.peer;
  if(R.myG&&c&&c.g!==R.myG&&R.myG.ph==='q'){R.myG=null;clearTimeout(R.timer);R.nr?.presence({g:null}).catch(()=>{})}
  if(R.myG)judge();
  const G=c?.g;
- if(G&&G.ph==='q'&&`${G.id}.${G.r}`!==R.seenR){R.seenR=`${G.id}.${G.r}`;R.ans=null;setTimeout(()=>play('p'+G.q),500)}
+ if(G&&G.ph==='q'&&`${G.id}.${G.r}`!==R.seenR){R.seenR=`${G.id}.${G.r}`;R.ans=null;setTimeout(()=>play('p'+G.q),500);if(S.tab==='race'&&innerHeight<=500)document.querySelector('nav').scrollIntoView({block:'start'})}
  if(G?.last&&`${G.id}.${G.last.r}`!==R.winSeen){R.winSeen=`${G.id}.${G.last.r}`;if(G.last.w&&G.last.w===R.me)cheer(['p'+G.q])}
  if(S.tab==='race')rRender()};
-const rRender=()=>{const b=$('rBox');if(!b)return;
+const rRender=()=>{const b=$('rBox');if(!b)return;$('race').classList.toggle('on',R.st==='in'&&curG()?.g.ph==='q');
  if(R.st==='wait'||R.st==='busy'){b.innerHTML='<p class="msg">Đang kết nối…</p>';return}
  if(R.st==='off'){b.innerHTML='<p class="msg">Chưa tải được phần thi đấu.</p><p class="hint">Bé kiểm tra kết nối mạng rồi tải lại trang nhé. Các trò khác vẫn chơi bình thường.</p>';return}
  const me=prof();
@@ -432,7 +497,7 @@ const rRender=()=>{const b=$('rBox');if(!b)return;
  else{const done=G.last?.r===G.r,wp=done&&G.last.w?ps.find(p=>p.peer===G.last.w):null;
   const st=done?(wp?`${esc(pName(wp).a)} ${esc(pName(wp).n)} nhanh nhất!`:(G.last.w?'Có bạn trả lời đúng!':'Hết giờ rồi!')):R.ans&&R.ans.m===G.id&&R.ans.r===G.r?(G.o[R.ans.i]===G.q?'Đúng rồi! Chờ xem ai nhanh nhất…':'Chưa đúng, chờ câu sau nhé!'):'Tìm chữ giống chữ to!';
   body=`<p class="hint" style="margin:0">Câu ${G.r+1}/${G.n}</p><div class="q"><div class="lt">${L[G.q][0]}</div><button class="go" id="rSay">Nghe</button></div>
-  <div class="opts" id="rO">${G.o.map((i,k)=>{const mine=R.ans&&R.ans.m===G.id&&R.ans.r===G.r;const cl=done&&i===G.q?'ok2':(mine&&R.ans.i===k&&i!==G.q?'no2':'');return`<button class="c${k%5} ${cl}" data-k="${k}" ${mine||done?'disabled':''}>${G.lo?low(L[i][0]):L[i][0]}</button>`}).join('')}</div>
+  <div class="opts o${G.o.length}" id="rO">${G.o.map((i,k)=>{const mine=R.ans&&R.ans.m===G.id&&R.ans.r===G.r;const cl=done&&i===G.q?'ok2':(mine&&R.ans.i===k&&i!==G.q?'no2':'');return`<button class="c${k%5} ${cl}" data-k="${k}" ${mine||done?'disabled':''}>${G.lo?low(L[i][0]):L[i][0]}</button>`}).join('')}</div>
   <div class="msg">${st}</div>`}
  const html=`<p class="hint" style="margin:0">Mã phòng</p><div class="code">${esc(R.code)}</div><div class="players">${pl}</div>${body}<div class="row"><button id="rLeave">Rời phòng</button></div>`;
  if(html===R.html&&b.contains($('rLeave')))return;R.html=html;b.innerHTML=html;
