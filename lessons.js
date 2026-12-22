@@ -2,7 +2,8 @@
 // Bài: {n:tên, s:'TV'|'T', les:[trang bài giảng], q:[hàm tạo câu hỏi]}
 // Câu hỏi: t='pick' chọn 1 | 'pair' ghép đôi | 'bask' xếp giỏ | 'order' xếp câu | 'num' bấm số
 window.makeCourse=L=>{
-const rnd=n=>Math.floor(Math.random()*n),rr=(a,b)=>a+rnd(b-a+1),any=a=>a[rnd(a.length)];
+let RND=Math.random;
+const rnd=n=>Math.floor(RND()*n),rr=(a,b)=>a+rnd(b-a+1),any=a=>a[rnd(a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const txt=h=>h.replace(/<[^>]+>/g,' ').replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/…+/g,' chấm chấm ').replace(/\s+/g,' ').trim();
 const fmt=n=>{const [a,b]=String(+n.toFixed(4)).split('.');return a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')};
@@ -25,7 +26,7 @@ const rows=(n,p,cut=0)=>`<div class="cnt">${Array.from({length:n},(_,i)=>`<span 
 const spk=t=>txt(t).replace(/\u00a0/g,'').replace(/ \+ /g,' cộng ').replace(/ − /g,' trừ ').replace(/ × /g,' nhân ').replace(/ : (?=[\d?(])/g,' chia ').replace(/ = \?/g,' bằng mấy').replace(/ = /g,' bằng ').replace(/\?/g,' mấy ');
 const wrongs=(a,n)=>{const s=new Set(),big=a>=100?[1,10,100,-1,-10,-100,2,-2]:[1,2,3,-1,-2,-3,10,-10,4,5];for(const d of shuf(big)){if(a+d>=0&&s.size<n)s.add(a+d)}return[...s]};
 // đáp số là số: nhỏ thì chọn, lớn thì có thể bấm bàn phím số
-const N=(ask,big,ans,{pad=0,unit='',n=3}={})=>{if(Math.random()<pad||!Number.isInteger(ans))return{t:'num',key:ask+big,ask,big,ans:fmt(ans),unit,say:spk(ask+'. '+big)};
+const N=(ask,big,ans,{pad=0,unit='',n=3}={})=>{if(RND()<pad||!Number.isInteger(ans))return{t:'num',key:ask+big,ask,big,ans:fmt(ans),unit,say:spk(ask+'. '+big)};
  return pickQ(ask,big,fmt(ans)+(unit?' '+unit:''),wrongs(ans,n).map(x=>fmt(x)+(unit?' '+unit:'')),{say:spk(ask+'. '+big)})};
 const calc=(a,op,b,pad=.5,n=3)=>{const r={'+':a+b,'−':a-b,'×':a*b,':':a/b}[op];return N('Tính',eq(`${fmt(a)} ${op} ${fmt(b)} = ?`),+r.toFixed(4),{pad,n})};
 const cmp=(a,b,A=fmt(a),B=fmt(b))=>{const r=a>b?'&gt;':a<b?'&lt;':'=';return pickQ('Chọn dấu đúng',eq(`${A} <span class="hole">?</span> ${B}`),r,['&gt;','&lt;','='].filter(x=>x!==r),{say:'Chọn dấu lớn hơn, bé hơn hay bằng'})};
@@ -355,5 +356,7 @@ Con mèo nằm ngủ. … cuộn tròn như cuộn len.~Nó~Họ|Chúng ta`)),
 T('Vận tốc, quãng đường, thời gian',['v = s : t, s = v × t, t = s : v.','Đi 120 km trong 2 giờ thì vận tốc là 60 km/giờ.'],()=>{const v=rr(4,12)*5,t=rr(2,5);return N('Tính vận tốc',wp(`Ô tô đi ${v*t} km trong ${t} giờ. Vận tốc là bao nhiêu?`),v,{pad:.6,unit:'km/giờ'})},()=>{const v=rr(4,12)*5,t=rr(2,5);return N('Tính quãng đường',wp(`Xe máy đi với vận tốc ${v} km/giờ trong ${t} giờ. Quãng đường dài bao nhiêu?`),v*t,{pad:.6,unit:'km'})},()=>{const v=rr(4,12)*5,t=rr(2,6);return N('Tính thời gian',wp(`Quãng đường dài ${v*t} km, xe đi với vận tốc ${v} km/giờ. Đi hết bao lâu?`),t,{unit:'giờ'})})]}
 ];
 const make=(g,i,seen=[])=>{const qs=GR[g].L[i].q;let q;for(let k=0;k<60;k++){q=any(qs)();if(!seen.includes(q.key))break}return q};
-return{GR,make,txt,EX:[['Thi Hương','Cử nhân'],['Thi Hội','Tiến sĩ'],['Thi Đình','Trạng nguyên']]};
+const seeded=(g,i,s)=>{let a=s>>>0;RND=()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ try{for(let k=0;k<80;k++){const q=any(GR[g].L[i].q)();if(q.t==='pick'&&!q.clips)return q}return null}finally{RND=Math.random}};
+return{GR,make,seeded,txt,EX:[['Thi Hương','Cử nhân'],['Thi Hội','Tiến sĩ'],['Thi Đình','Trạng nguyên']]};
 };

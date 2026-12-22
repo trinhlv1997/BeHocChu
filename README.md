@@ -7,3 +7,7 @@
 - Giọng đọc trong thư mục `audio/` được tạo bằng giọng AI (ElevenLabs).
 - `questions.js`: bộ tạo câu hỏi 5 cấp. `scenes.js`: 5 cảnh vẽ bằng SVG.
 - `lessons.js`: bài giảng và câu hỏi theo từng khối, mỗi khối 12 bài.
+- Trang `Hôm nay` tự xếp việc mỗi ngày: ôn bài đến hạn (1, 3, 7, 14, 30 ngày), học bài mới, chơi một màn.
+- `Phụ huynh`: báo cáo, đổi lớp, giới hạn giờ học, sao lưu và khôi phục. Dữ liệu chỉ nằm trong trình duyệt.
+- `sw.js`, `manifest.webmanifest`: chạy ngoại tuyến và cài lên màn hình chính. Thêm tệp mới thì thêm vào danh sách trong `sw.js` và tăng số phiên bản `bhc-v…`.
+- `fonts/`: phông Baloo 2 (SIL Open Font License 1.1).
