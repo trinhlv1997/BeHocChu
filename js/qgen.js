@@ -80,10 +80,10 @@ rime(l,add){const R=Object.keys(l.r),all=[],find=(w,r)=>w.split(' ').find(s=>spl
  l.e=(all.find(x=>x.e)||{}).e||'📖';l.txtE=R[0];l.hi=`Hôm nay mình học ${R.length>1?R.length+' vần':'vần'}: ${R.join(', ')}.`;
  const spell=x=>{const b=x.p.on+x.p.rime,a=[x.p.on,x.p.rime,b];if(x.p.on)return[...a,...(x.p.tone?[TS[x.p.tone],x.s]:[])];return[x.p.rime,...(x.p.tone?[TS[x.p.tone],x.s]:[])]};
  const spSay=x=>spell(x).map((y,i)=>i===0&&x.p.on?OS[x.p.on]:y).join(', '),hl=x=>x.w.replace(x.s,()=>{const n=x.s.length-(x.p.rime.length);return x.s.slice(0,n)+`<b>${x.s.slice(n)}</b>`});
- l.cards=[{big:`<div class="lt rm">${R.join(' ')}</div>`,t:'Đọc từng vần nhé',say:R.join(', ')},...R.flatMap(r=>all.filter(x=>x.r===r).sort((a,b)=>!!b.e-!!a.e).slice(0,3)).map(x=>({e:x.e,t:hl(x),s:spell(x).join(' – '),say:[x.w,spSay(x)].join('. '),rec:1}))];
+ l.cards=[{big:`<div class="lt rm">${R.join(' ')}</div>`,t:'Đọc từng vần nhé',say:R.join(', ')},...R.flatMap(r=>all.filter(x=>x.r===r).sort((a,b)=>!!b.e-!!a.e).slice(0,3)).map(x=>({e:x.e,t:hl(x),s:spell(x).join(' – '),r:x.r,w:x.w,say:[x.w,spSay(x)].join('. '),rec:1}))];
  if(l.c)for(const c of l.c.split(';'))l.cards.push({e:'📖',t:c,small:1,s:'Bé đọc cả câu nhé',say:c,rec:1});
  const RA=BHC.RIMES;
- for(const x of all){const k=slug(x.w)+'-'+hash(x.w);
+ l.rk={};for(const x of all){const k=slug(x.w)+'-'+hash(x.w);l.rk[k]=x;
   if(x.e)add('dien-'+k,'fill',()=>{const o=uniq([...R.filter(r=>r!==x.r),...some(RA,6)]).filter(r=>r!==x.r).slice(0,2),big=pic(x.e)+word(x.w.replace(x.s,x.p.on+'<b>…</b>'));return pick('Chọn vần còn thiếu',big,x.r,o,{say:'Từ '+x.w+' có vần gì?',why:`${cap(x.w)}: ${spell(x).join(' – ')}.`})});
   if(x.p.on)add('danh-'+k,'spell',()=>{const st=/(c|ch|p|t)$/.test(x.p.rime),f=x.p.flat,o=(st?[1,5]:[0,1,2,3,4,5]).filter(t=>t!==x.p.tone).map(t=>addTone(f,t));if(st)o.push(...some(all.filter(y=>y.s!==x.s),1).map(y=>y.s));const ps=spell(x);return pick('Đánh vần ra tiếng nào?',word(ps.slice(0,x.p.tone?-1:2).join(' – ')+' – <b>?</b>'),x.s,some(o,2),{say:x.p.tone?spSay(x).split(', ').slice(0,-1).join(', '):[OS[x.p.on],x.p.rime].join(', '),why:ps.join(' – ')+'.'})});
   if(x.p.on&&x.p.tone)add('ghep-'+k,'build',()=>orderQ([x.p.on,x.p.rime,'dấu '+TS[x.p.tone]],`Ghép thành tiếng “${x.s}”`,{say:'Ghép thành tiếng '+x.s,why:spell(x).join(' – ')+'.'}))}

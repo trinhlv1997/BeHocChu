@@ -24,7 +24,7 @@ const load=n=>{i=(n+B.length)%B.length;const b=B[i];au.src=src(b);$('zE').textCo
  if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:b.n,artist:'Trạng Nhí',album:'Truyện trước khi ngủ',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});go()};
 const pause=()=>{want=false;au.pause()};
 const open=n=>{A.quiet();left=B.length;arm();$('zP').hidden=false;document.body.classList.add('zOn');load(n);$('zB').focus();wake()};
-const close=()=>{pause();clearTimeout(dimT);$('zP').hidden=true;document.body.classList.remove('zOn');const b=document.querySelector(`#zzQ [data-n="${i}"]`);if(b)b.focus()};
+const close=()=>{pause();clearTimeout(dimT);$('zP').hidden=true;document.body.classList.remove('zOn');const b=document.querySelector(`#zzQ [data-n="${i}"]`);if(b){b.focus({preventScroll:true});const r=b.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)b.scrollIntoView({block:'center'})}};
 const done=()=>{pause();clearTimeout(dimT);note('Chúc bé ngủ ngon');$('zP').classList.add('dim')};
 au.onplay=()=>{btn();wake()};au.onpause=()=>{btn();if(want)want=false};
 au.ontimeupdate=()=>{if(i<0||!want)return;const T=BHC.BEDT[B[i].id],t=au.currentTime;let n=0;while(n+1<T[1].length&&T[1][n+1]<=t)n++;$('zF').style.width=Math.min(100,t/T[0]*100)+'%';

@@ -23,14 +23,16 @@ const LT=s=>{const c=[...s],ix=x=>L.findIndex(l=>l[0]===x);return[()=>{const r=a
 const eq=t=>`<div class="eq">${t}</div>`,wp=t=>`<p class="rid">${t}</p>`;
 const PICS=['🍎','🐥','🌸','🍓','🐟','⭐','🎈','🍄'];
 const rows=(n,p,cut=0)=>`<div class="cnt">${Array.from({length:n},(_,i)=>`<span class="${i>=n-cut?'cut':''}">${p}</span>`).join('')}</div>`;
-const spk=t=>txt(t).replace(/\u00a0/g,'').replace(/ \+ /g,' cộng ').replace(/ − /g,' trừ ').replace(/ × /g,' nhân ').replace(/ : (?=[\d?(])/g,' chia ').replace(/ = \?/g,' bằng mấy').replace(/ = /g,' bằng ').replace(/\?/g,' mấy ');
-const wrongs=(a,n)=>{const s=new Set(),big=a>=100?[1,10,100,-1,-10,-100,2,-2]:[1,2,3,-1,-2,-3,10,-10,4,5];for(const d of shuf(big)){if(a+d>=0&&s.size<n)s.add(a+d)}return[...s]};
+const spk=t=>txt(t).replace(/\u00a0/g,'').replace(/ \+ /g,' cộng ').replace(/ − /g,' trừ ').replace(/ × /g,' nhân ').replace(/ : (?=[\d?(])/g,' chia ').replace(/ = \?/g,' bằng mấy').replace(/ = /g,' bằng ').replace(/(^|\s)\?/g,'$1mấy').trim();
+// lời đọc: hình và dãy số bé tự nhìn nên chỉ đọc câu hỏi; bài toán có lời thì chỉ đọc đề
+const sayN=(ask,big)=>/class="(cnt|two|seq)"/.test(big)||!big?spk(ask):/class="rid"/.test(big)&&/\?/.test(big)?spk(big):spk(ask+'. '+big);
+const wrongs=(a,n,max=1/0)=>{const s=new Set(),big=a>=100?[1,10,100,-1,-10,-100,2,-2]:[1,2,3,-1,-2,-3,10,-10,4,5];for(const d of shuf(big)){if(a+d>=0&&a+d<=max&&s.size<n)s.add(a+d)}return[...s]};
 // đáp số là số: nhỏ thì chọn, lớn thì có thể bấm bàn phím số
-const N=(ask,big,ans,{pad=0,unit='',n=3}={})=>{if(RND()<pad||!Number.isInteger(ans))return{t:'num',key:ask+big,ask,big,ans:fmt(ans),unit,say:spk(ask+'. '+big)};
- return pickQ(ask,big,fmt(ans)+(unit?' '+unit:''),wrongs(ans,n).map(x=>fmt(x)+(unit?' '+unit:'')),{say:spk(ask+'. '+big)})};
+const N=(ask,big,ans,{pad=0,unit='',n=3,max=1/0,tip}={})=>{if(RND()<pad||!Number.isInteger(ans))return{t:'num',key:ask+big,ask,big,ans:fmt(ans),unit,tip,say:sayN(ask,big)};
+ return pickQ(ask,big,fmt(ans)+(unit?' '+unit:''),wrongs(ans,n,max).map(x=>fmt(x)+(unit?' '+unit:'')),{tip,say:sayN(ask,big)})};
 const calc=(a,op,b,pad=.5,n=3)=>{const r={'+':a+b,'−':a-b,'×':a*b,':':a/b}[op];return N('Tính',eq(`${fmt(a)} ${op} ${fmt(b)} = ?`),+r.toFixed(4),{pad,n})};
-const cmp=(a,b,A=fmt(a),B=fmt(b))=>{const r=a>b?'&gt;':a<b?'&lt;':'=';return pickQ('Chọn dấu đúng',eq(`${A} <span class="hole">?</span> ${B}`),r,['&gt;','&lt;','='].filter(x=>x!==r),{say:'Chọn dấu lớn hơn, bé hơn hay bằng'})};
-const seq=(a,s,n=5,ask='Số nào còn thiếu?')=>{const h=rr(1,n-1),q=Array.from({length:n},(_,i)=>a+i*s);return N(ask,`<div class="seq">${q.map((x,i)=>`<span>${i===h?'?':fmt(x)}</span>`).join('')}</div>`,q[h],{n:2})};
+const cmp=(a,b,A=fmt(a),B=fmt(b))=>{const r=a>b?'&gt;':a<b?'&lt;':'=';return pickQ('Chọn dấu đúng',eq(`${A} <span class="hole">?</span> ${B}`),r,['&gt;','&lt;','='].filter(x=>x!==r),{tip:'Đầu nhọn của dấu luôn chỉ vào số bé hơn, ví dụ 3 &lt; 5. Hai số bằng nhau thì dùng dấu =.',say:'Chọn dấu lớn hơn, bé hơn hay bằng'})};
+const seq=(a,s,n=5,ask='Số nào còn thiếu?',max)=>{const h=rr(1,n-1),q=Array.from({length:n},(_,i)=>a+i*s);return N(ask,`<div class="seq">${q.map((x,i)=>`<span>${i===h?'?':fmt(x)}</span>`).join('')}</div>`,q[h],{n:2,max,tip:`Xem hai số đứng cạnh nhau: mỗi số hơn số đứng trước ${s} đơn vị.`})};
 const svg=(b,l,v='0 0 100 100')=>`<svg class="shp" viewBox="${v}" role="img" aria-label="${l}">${b}</svg>`;
 const SH={'hình tròn':'<circle cx="50" cy="50" r="38"/>','hình vuông':'<rect x="16" y="16" width="68" height="68"/>','hình tam giác':'<path d="M50 12 90 86H10Z"/>','hình chữ nhật':'<rect x="4" y="29" width="92" height="44"/>'};
 const SOL={'khối cầu':'<circle cx="50" cy="50" r="38"/><ellipse cx="38" cy="34" rx="11" ry="7" fill="#fff" opacity=".6"/>','khối trụ':'<path d="M22 24V78A28 11 0 0 0 78 78V24Z"/><ellipse cx="50" cy="24" rx="28" ry="11" fill="#9fd8ff"/>','khối vuông':'<path d="M16 34H64V84H16Z"/><path d="M16 34 34 16H82L64 34Z" fill="#9fd8ff"/><path d="M64 34 82 16V66L64 84Z" fill="#1a78bd"/>','khối chữ nhật':'<path d="M4 46H76V84H4Z"/><path d="M4 46 20 30H94L76 46Z" fill="#9fd8ff"/><path d="M76 46 94 30V68L76 84Z" fill="#1a78bd"/>'};
@@ -94,7 +96,7 @@ T('Quy luật xen kẽ',['🔴🔵🔴🔵 Đỏ, xanh, đỏ, xanh… rồi l�
 
 {n:'5 tuổi',sub:'Mẫu giáo lớn',L:[
 V('Chữ U, Ư, I, T',['U thêm râu thành Ư.','I có dấu chấm trên đầu, T có nét ngang.'],LT('UƯIT')),
-T('Đếm đến 10',['Đếm lần lượt từ 1 đến 10, mỗi vật chỉ đếm một lần.','Số đứng sau lớn hơn số đứng trước 1 đơn vị.'],()=>{const n=rr(5,10);return N('Có mấy hình?',rows(n,any(PICS)),n,{n:2})},()=>seq(rr(1,6),1)),
+T('Đếm đến 10',['Đếm lần lượt từ 1 đến 10, mỗi vật chỉ đếm một lần.','Số đứng sau lớn hơn số đứng trước 1 đơn vị.'],()=>{const n=rr(5,10);return N('Có mấy hình?',rows(n,any(PICS)),n,{n:2,max:10})},()=>seq(rr(1,6),1,5,'Số nào còn thiếu?',10)),
 V('Chữ M, N, L, H, K',['N có một lưng, M có hai lưng.','L cao thẳng. H thêm nét móc, K thêm nét thắt.'],LT('MNLHK')),
 T('So sánh trong 10',['Dấu &gt; đọc là lớn hơn, dấu &lt; đọc là bé hơn.','Đầu nhọn luôn chỉ vào số bé hơn. Ví dụ 3 &lt; 5.'],()=>cmp(rr(0,10),rr(0,10)),()=>{const a=shuf([0,1,2,3,4,5,6,7,8,9,10]).slice(0,3),m=rnd(2),r=m?Math.max(...a):Math.min(...a);return pickQ(`Số nào ${m?'lớn':'bé'} nhất?`,'',String(r),a.filter(x=>x!==r).map(String),{k:a.join()})}),
 V('Chữ B, D, Đ, P, Q',['B bụng quay phải, D thường bụng quay trái.','Đ là D có thêm nét ngang.'],LT('BDĐPQ')),
@@ -124,7 +126,7 @@ V('Dấu thanh',['Tiếng Việt có 6 thanh: ngang, huyền, sắc, hỏi, ngã
 🏠~nhà~nhá|nhả|nha
 🍐 Quả này~lê~lể|lễ|lệ
 🐴~ngựa~ngừa|ngứa|ngửa`)),
-T('Số đến 10',['Số liền sau hơn số liền trước 1 đơn vị.','Số liền sau của 7 là 8. Số liền trước của 7 là 6.'],()=>cmp(rr(0,10),rr(0,10)),()=>{const n=rr(1,9),s=rnd(2);return N(s?'Tìm số liền sau':'Tìm số liền trước',eq(n),s?n+1:n-1,{n:3})},()=>seq(rr(0,5),1)),
+T('Số đến 10',['Số liền sau hơn số liền trước 1 đơn vị.','Số liền sau của 7 là 8. Số liền trước của 7 là 6.','Đầu nhọn luôn chỉ vào số bé hơn. Ví dụ 3 &lt; 5.'],()=>{const n=rr(1,9),s=rnd(2);return N(s?'Tìm số liền sau':'Tìm số liền trước',eq(n),s?n+1:n-1,{n:3,max:10,tip:s?'Số liền sau là số đứng ngay sau, hơn 1 đơn vị. Bé đếm thêm 1 nhé.':'Số liền trước là số đứng ngay trước, kém 1 đơn vị. Bé bớt đi 1 nhé.'})},()=>seq(rr(0,5),1,5,'Số nào còn thiếu?',10),()=>cmp(rr(0,10),rr(0,10))),
 V('Âm ch, nh, th, ph, kh, tr',['Hai chữ ghép lại thành một âm: th trong “thỏ”, nh trong “nhà”.','Đọc âm đầu trước rồi ghép với vần: nh – a – huyền – nhà.'],C('Điền âm còn thiếu',`🏠 …à~nh~th|kh|ph
 🐇 …ỏ~th~nh|ch|kh
 🐶 …ó~ch~th|nh|kh
@@ -355,7 +357,8 @@ Lan rất thích đọc sách. … đã đọc hơn trăm cuốn.~Bạn ấy~Quy
 Con mèo nằm ngủ. … cuộn tròn như cuộn len.~Nó~Họ|Chúng ta`)),
 T('Vận tốc, quãng đường, thời gian',['v = s : t, s = v × t, t = s : v.','Đi 120 km trong 2 giờ thì vận tốc là 60 km/giờ.'],()=>{const v=rr(4,12)*5,t=rr(2,5);return N('Tính vận tốc',wp(`Ô tô đi ${v*t} km trong ${t} giờ. Vận tốc là bao nhiêu?`),v,{pad:.6,unit:'km/giờ'})},()=>{const v=rr(4,12)*5,t=rr(2,5);return N('Tính quãng đường',wp(`Xe máy đi với vận tốc ${v} km/giờ trong ${t} giờ. Quãng đường dài bao nhiêu?`),v*t,{pad:.6,unit:'km'})},()=>{const v=rr(4,12)*5,t=rr(2,6);return N('Tính thời gian',wp(`Quãng đường dài ${v*t} km, xe đi với vận tốc ${v} km/giờ. Đi hết bao lâu?`),t,{unit:'giờ'})})]}
 ];
-const make=(g,i,seen=[])=>{const qs=GR[g].L[i].q;let q;for(let k=0;k<60;k++){q=any(qs)();if(!seen.includes(q.key))break}return q};
+// các dạng câu của một bài được hỏi xoay vòng, để không dạng nào lấn át
+const make=(g,i,seen=[])=>{const qs=GR[g].L[i].q,c=seen.c||(seen.c={}),k0=g+'.'+i,t=c[k0]=(c[k0]??rnd(qs.length))+1;let q;for(let k=0;k<60;k++){q=(k<30?qs[t%qs.length]:any(qs))();if(!seen.includes(q.key))break}return q};
 const seeded=(g,i,s)=>{let a=s>>>0;RND=()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  try{for(let k=0;k<80;k++){const q=any(GR[g].L[i].q)();if(q.t==='pick'&&!q.clips)return q}return null}finally{RND=Math.random}};
 return{GR,make,seeded,txt,EX:[['Thi Hương','Cử nhân'],['Thi Hội','Tiến sĩ'],['Thi Đình','Trạng nguyên']]};
