@@ -300,6 +300,10 @@ nav button:nth-child(n){font-size:19px;letter-spacing:0}
 @media(max-width:350px){.tt{display:none}.hd>svg{display:block;width:44px;height:44px;margin-right:auto}}
 @media(max-width:430px){.tt{display:none}.hd>svg{display:block;width:46px;height:46px;margin-right:auto}}
 @media(max-width:350px){.quiz .opts:not(.lite):not(.words) button{font-size:34px}}
+#write #wN{margin:0;min-height:1.3em;grid-column:1/-1}#write #wM{margin:0;min-height:0}#write #wM:empty{display:none}
+@media(min-width:821px) and (min-height:501px){#write .pad{max-width:min(520px,max(240px,100dvh - 405px))}}
+@media(max-width:600px){#write #wN{font-size:18px}#write #wM{font-size:18px}}
+@media(max-width:600px) and (max-height:620px){#write>h2{display:none}}
 </style>
 <link rel="stylesheet" href="css/world.css">
 </head>
@@ -397,19 +401,20 @@ nav button:nth-child(n){font-size:19px;letter-spacing:0}
  <section id="write" hidden>
   <button class="bk" data-t="prac">‹ Luyện tập</button>
   <h2>Tập tô chữ</h2>
-  <p class="hint">Bé dùng ngón tay hoặc chuột tô theo nét chữ mờ, rồi bấm “Xong rồi!”.</p>
+  <p class="hint">Bé xem bút viết mẫu, rồi đặt tay vào chấm xanh và đi theo mũi tên, từng nét một.</p>
   <div class="stage wr">
-   <div class="pad" id="pad"><canvas id="gv"></canvas><canvas id="cv"></canvas></div>
+   <div class="pad" id="pad"></div>
    <div class="side">
     <div class="lt" id="wL"></div>
+    <p class="stp" id="wN"></p>
+    <div class="msg" id="wM" aria-live="polite"></div>
     <div class="row" style="margin:0">
      <button id="wPrev" aria-label="Chữ trước">◀</button>
      <button id="wCase">Chữ thường</button>
      <button id="wNext" aria-label="Chữ sau">▶</button>
     </div>
-    <button id="wClr">Xóa tô lại</button>
-    <button class="ok" id="wDone">Xong rồi!</button>
-    <div class="msg" id="wM"></div>
+    <button id="wClr">Viết lại</button>
+    <button class="ok" id="wDone">Xem viết mẫu</button>
    </div>
   </div>
  </section>
@@ -476,6 +481,7 @@ nav button:nth-child(n){font-size:19px;letter-spacing:0}
 <script src="js/qgen.js"></script>
 <script src="js/logic.js"></script>
 <script src="js/sound.js"></script>
+<script src="js/net.js"></script>
 <script src="js/play.js"></script>
 <script src="js/games.js"></script>
 <script src="content/ngu.js"></script>
@@ -554,7 +560,7 @@ const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.a
 let X=null,Z=null;// phần học theo môn, xem js/world.js
 const SEC=['home','prac','play','road','map','abc','find','write','spell','math','rid','race','ws','lx','wg','wa','zz'],GP={ws:'home',zz:'home',lx:'home',wg:'play',abc:'prac',find:'prac',write:'prac',spell:'prac',math:'prac',rid:'prac',map:'play',race:'play'};
 const tab=(t,par)=>{if(!SEC.includes(t))t='home';if(t==='lx')GP.lx=par||'home';S.tab=t;document.body.dataset.t=t;for(const x of SEC)$(x).hidden=x!==t;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===(GP[t]||t));
- hush();if(t==='home')drawHome();if(t==='road'&&!RD)drawRoad();if(t==='map'&&!J)drawJ();if(['find','math','rid'].includes(t)&&!$(t+'Q').dataset.on)ask(t);if(t==='write')sizePad();if(t==='race')rRender();X?.show(t);if(t==='zz')Z?.show();else Z?.stop();
+ hush();if(t==='home')drawHome();if(t==='road'&&!RD)drawRoad();if(t==='map'&&!J)drawJ();if(['find','math','rid'].includes(t)&&!$(t+'Q').dataset.on)ask(t);if(t==='write')sizePad();else wOff();if(t==='race')rRender();X?.show(t);if(t==='zz')Z?.show();else Z?.stop();
  if(t==='zz')return;if(GP[t]&&!/^(ws|wg|lx)$/.test(t)&&t!=='abc'&&t!=='write'&&t!=='race')stopD();else nap()};
 for(const b of document.querySelectorAll('nav button,.hub button,.bk'))b.onclick=()=>{const t=b.dataset.t;if(b.dataset.g)return X.game(b.dataset.g);if(t==='road'&&S.tab==='road'&&!RD){VG=null;drawRoad()}
  tab(t);if(innerHeight<=500||(innerWidth<=600&&GP[t]&&!['map','abc'].includes(t)))document.querySelector('nav').scrollIntoView({block:'start'});else if(b.closest('.hub,.bk'))scrollTo(0,0)};
@@ -720,39 +726,15 @@ const loadProf=()=>{VG=null;S.age=grOf()<2?1:2;for(const k of KINDS)run[k]=0;
  clearTimeout(J?.t);J=null;for(const k of ['find','math','rid']){clearTimeout(pr[k]);delete $(k+'Q').dataset.on}newSpell(true);drawLv();drawJ();quitR();X?.reset();if(S.tab==='home')drawHome();if(['find','math','rid'].includes(S.tab))ask(S.tab,false)};
 
 // tập viết
-const pad=$('pad'),gv=$('gv'),cv=$('cv');let strokes=[],W=0;
-const wTxt=()=>S.wl?low(L[S.wi][0]):L[S.wi][0];
-const font=s=>`700 ${s*.8}px "Baloo 2",system-ui,sans-serif`;
-const place=(ctx,s,t)=>{ctx.font=font(s);ctx.textAlign='center';const m=ctx.measureText(t);return s/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2};
-const drawGuide=()=>{const d=devicePixelRatio||1,s=W;gv.width=cv.width=s*d;gv.height=cv.height=s*d;
- const g=gv.getContext('2d');g.scale(d,d);const css=getComputedStyle(document.body);
- g.strokeStyle='#2ea8ff40';g.lineWidth=2;for(let k=1;k<6;k++){g.beginPath();g.moveTo(10,s*k/6);g.lineTo(s-10,s*k/6);g.stroke()}
- const t=wTxt(),y=place(g,s,t);g.fillStyle='#ff9f1c38';g.fillText(t,s/2,y);g.setLineDash([8,8]);g.lineWidth=3;g.strokeStyle='#ff9f1c';g.strokeText(t,s/2,y);
- redraw()};
-const redraw=()=>{const d=devicePixelRatio||1,c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,W);c.lineCap=c.lineJoin='round';c.lineWidth=W*.065;c.strokeStyle='#ff5a36';
- for(const st of strokes){c.beginPath();st.forEach(([x,y],k)=>k?c.lineTo(x*W,y*W):c.moveTo(x*W,y*W));if(st.length===1)c.lineTo(st[0][0]*W+.1,st[0][1]*W);c.stroke()}};
-const sizePad=()=>{if(S.tab!=='write')return;const w=pad.clientWidth;if(!w)return;W=w;drawGuide()};
-const padRO=new ResizeObserver(sizePad);padRO.observe(pad);
-const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
-let drawing=false;
-cv.addEventListener('pointerdown',e=>{drawing=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}strokes.push([pos(e)]);redraw();e.preventDefault()});
-cv.addEventListener('pointermove',e=>{if(!drawing)return;strokes[strokes.length-1].push(pos(e));redraw()});
-const end=()=>drawing=false;cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-const wSet=i=>{S.wi=(i+L.length)%L.length;strokes=[];$('wL').textContent=wTxt();$('wCase').textContent=S.wl?'Chữ hoa':'Chữ thường';$('wM').textContent='';if(W)drawGuide()};
+const pad=$('pad'),wTxt=()=>S.wl?low(L[S.wi][0]):L[S.wi][0];let WR=null,wT=0;
+const sizePad=()=>{if(S.tab!=='write'||WR)return;const say=(t,v)=>{$('wM').textContent=t;if(v&&CF.v&&canSay(t))sayAll(t)};
+ WR=BHC.writer(pad,wTxt(),{step(i,n,t){$('wN').textContent=`Nét ${i+1}/${n}: ${t}`},ok(){$('wM').textContent='';X.fx(['pop'])},bad(k){shake(pad);say(BHC.NETM[k],1)},
+  done(){$('wN').textContent='';$('wM').textContent=cheer(['p'+S.wi]);wT=setTimeout(()=>wSet(S.wi+1),1800)}},{easy:S.age===1})};
+const wOff=()=>{clearTimeout(wT);WR?.stop();WR=null};
+const wSet=i=>{wOff();S.wi=(i+L.length)%L.length;$('wL').textContent=wTxt();$('wCase').textContent=S.wl?'Chữ hoa':'Chữ thường';$('wM').textContent=$('wN').textContent='';sizePad()};
 $('wPrev').onclick=()=>wSet(S.wi-1);$('wNext').onclick=()=>wSet(S.wi+1);
 $('wCase').onclick=()=>{S.wl=!S.wl;wSet(S.wi)};
-$('wClr').onclick=()=>{strokes=[];redraw();$('wM').textContent=''};
-const mask=fn=>{const N=96,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');fn(x,N);const d=x.getImageData(0,0,N,N).data,a=new Uint8Array(N*N);for(let i=0;i<a.length;i++)a[i]=d[i*4+3]>60;return a};
-$('wDone').onclick=()=>{
- if(!strokes.length){$('wM').textContent='Bé hãy tô chữ trước nhé!';return}
- const t=wTxt();
- const gm=mask((x,N)=>{x.fillText&&(x.textAlign='center');const y=place(x,N,t);x.fillStyle='#000';x.fillText(t,N/2,y)});
- const gx=mask((x,N)=>{const y=place(x,N,t);x.fillStyle=x.strokeStyle='#000';x.lineWidth=N*.1;x.lineJoin='round';x.fillText(t,N/2,y);x.strokeText(t,N/2,y)});
- const um=mask((x,N)=>{x.lineCap=x.lineJoin='round';x.lineWidth=N*.065;x.strokeStyle='#000';for(const st of strokes){x.beginPath();st.forEach(([a,b],k)=>k?x.lineTo(a*N,b*N):x.moveTo(a*N,b*N));if(st.length===1)x.lineTo(st[0][0]*N+.1,st[0][1]*N);x.stroke()}});
- let g=0,hit=0,u=0,out=0;for(let i=0;i<gm.length;i++){if(gm[i]){g++;if(um[i])hit++}if(um[i]){u++;if(!gx[i])out++}}
- const cov=hit/(g||1),o=out/(u||1),need=S.age===1?[.3,.45]:[.45,.3];
- if(cov>=need[0]&&o<=need[1]){$('wM').textContent=cheer(['p'+S.wi]);setTimeout(()=>wSet(S.wi+1),1600)}
- else{shake(pad);$('wM').textContent=cov<need[0]?'Bé tô thêm cho kín chữ nhé!':'Bé tô sát theo nét mờ nhé!'}};
+$('wClr').onclick=()=>{clearTimeout(wT);$('wM').textContent='';WR?.reset()};$('wDone').onclick=()=>{hush();$('wM').textContent='';WR?.show()};
 
 // ghép chữ
 let sp=null,spT=0;
@@ -997,8 +979,7 @@ X=BHC.app({$,S,L,AV,prof,me,save,esc,play,cheer,shake,STAR,tab,stopD,nap,hush,dk
 const start=d=>{Object.assign(S,d&&typeof d==='object'?d:{});S.stars=prof().s|0;
  save();
  card(S.ci,false);wSet(S.wi);loadProf();tab(S.tab);
- if(first)hello();
- document.fonts?.ready.then(()=>{if(W)drawGuide()})};
+ if(first)hello();};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
