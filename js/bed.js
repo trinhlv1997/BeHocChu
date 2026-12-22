@@ -2,8 +2,9 @@
 // để vẫn nghe được khi khóa màn hình. BHC.BED: lời truyện, BHC.BEDT: {id:[số giây, [mốc bắt đầu từng đoạn]]}
 BHC.bed=A=>{
 const {$,esc}=A,B=BHC.BED.filter(b=>BHC.BEDT[b.id]),au=new Audio();au.preload='none';
+// thu lại truyện thì tăng số v ở đây và trong sw.js để máy đã lưu bản cũ nhận bản mới
 const TM=[[0,'Hết truyện này'],[15,'15 phút'],[30,'30 phút'],[-1,'Hết các truyện']];
-const src=b=>`audio/t/${b.id}.mp3`,dur=b=>BHC.BEDT[b.id][0];
+const src=b=>`audio/t/${b.id}.mp3?v=2`,dur=b=>BHC.BEDT[b.id][0];
 let tm=0,i=-1,seg=-1,end=0,left=0,dimT=0,want=false,dl=0;
 try{const v=+localStorage['bhc-ngu'];if(TM.some(x=>x[0]===v))tm=v}catch(e){}
 const over=()=>tm>0&&Date.now()>=end,arm=()=>{end=tm>0?Date.now()+tm*6e4:0};

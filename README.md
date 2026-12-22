@@ -21,11 +21,11 @@
 
 ## Truyện trước khi ngủ
 
-- `content/ngu.js` lời truyện, `audio/t/*.mp3` mỗi truyện một tệp, `content/ngu-gio.js` độ dài và mốc từng đoạn, `js/bed.js` màn hình nghe. Đổi lời thì thu lại tệp và cập nhật mốc. Thay tệp mà giữ nguyên tên thì đổi tên kho `giong-1` trong `sw.js`.
+- `content/ngu.js` lời truyện, `audio/t/*.mp3` mỗi truyện một tệp, `content/ngu-gio.js` độ dài và mốc từng đoạn, `js/bed.js` màn hình nghe. Đổi lời thì thu lại tệp và cập nhật mốc. Thay tệp thì tăng số `?v=` trong `js/bed.js` và `sw.js`. Truyện có nhiều vai, đều là giọng VieNeu-TTS: Ngọc Linh kể, Trúc Ly làm các bé, Ngọc Huyền làm mẹ, Quỳnh Anh làm trăng, mây và bà, Thiện Minh làm các bác.
 
 ## Phát hành bản mới
 
 1. Sửa hoặc thêm bài, chạy `node tools/check.js`, phải ra `0 lỗi`.
-2. Mở `sw.js`, tăng số trong `bhc-v8` lên một đơn vị.
+2. Mở `sw.js`, tăng số trong `bhc-v9` lên một đơn vị.
 3. Đẩy lên nhánh `main`. GitHub Pages tự cập nhật sau một, hai phút.
 4. Máy đã cài sẽ nhận bản mới ở lần mở có mạng. Tiến độ của bé nằm trong trình duyệt nên không mất.

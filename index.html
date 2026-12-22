@@ -507,6 +507,8 @@ S.stars=prof().s|0;
 // giọng đọc
 // giọng đọc thu sẵn: audio/p0..p28 = âm chữ cái, audio/w0..w39 = từ và câu khen
 let CF={v:1,vo:1,sp:.85,vn:''};
+// tốc độ phát bản thu theo mức Chậm, Vừa, Nhanh
+const SPD={.7:.9,.85:1.1,1:1.25};
 const WORD={};L.forEach((l,i)=>WORD[l[2].toLowerCase()]='w'+i);
 ['gấu','thỏ','nhà','cây','bướm','chuối','trăng','đèn','ngựa'].forEach((w,i)=>WORD[w]='w'+(29+i));
 const GOOD='w38',RETRY='w39';
@@ -518,7 +520,7 @@ const chime=()=>{try{ac=ac||new AudioContext();const t=ac.currentTime;[784,1047,
 let turn=0;
 const next=()=>{const k=q.shift(),me=++turn;cur=null;if(!k)return;if(k==='chime'){chime();setTimeout(()=>{if(me===turn)next()},420);return}
  const o=typeof k==='string'?{k}:k,go=()=>{if(me===turn)next()};if(!o.k){tts(o,go);return}
- cur=au;au.src=`audio/${o.k}.mp3`;au.defaultPlaybackRate=au.playbackRate=o.t?(CF.sp||.85)/.85:1;au.onended=go;au.onerror=()=>{if(me!==turn)return;cur=null;o.t?tts(o,go):go()};au.play().catch(()=>{})};
+ cur=au;au.src=`audio/${o.k}.mp3`;au.defaultPlaybackRate=au.playbackRate=o.t?SPD[CF.sp]||1.1:1;au.onended=go;au.onerror=()=>{if(me!==turn)return;cur=null;o.t?tts(o,go):go()};au.play().catch(()=>{})};
 const play=(...ks)=>{turn++;au.muted=false;if(cur){cur.onended=cur.onerror=null;cur.pause()}q=ks.filter(Boolean);next()};
 const unlock=()=>{if(unlocked)return;unlocked=true;try{ac=ac||new AudioContext();ac.resume()}catch(e){}
  if(!cur){au.muted=true;au.src='audio/w38.mp3';const done=()=>{if(!cur)au.pause();au.muted=false};au.play().then(done,done)}};
@@ -586,7 +588,7 @@ const voices=l=>{let v=[];try{v=speechSynthesis.getVoices().filter(x=>x.lang.toL
 let vv=null,ve=null;const pickV=()=>{const a=voices('vi');vv=a.find(v=>v.name===CF.vn)||a[0]||null;ve=voices('en')[0]||null};
 pickV();
 const tts=({l,t},end)=>{if(!vv||!ve)pickV();const v=l==='en'?ve:vv;if(!v||!t){end();return}let d=0;const f=()=>{if(!d){d=1;clearTimeout(c);end()}},c=setTimeout(f,4000+t.length*220);
- try{const u=new SpeechSynthesisUtterance(t);u.lang=v.lang;u.voice=v;u.rate=(CF.sp||.85)*(l==='en'?.94:1);u.onend=u.onerror=f;speechSynthesis.speak(u)}catch(e){f()}};
+ try{const u=new SpeechSynthesisUtterance(t);u.lang=v.lang;u.voice=v;u.rate=(CF.sp||.85)*1.1*(l==='en'?.94:1);u.onend=u.onerror=f;speechSynthesis.speak(u)}catch(e){f()}};
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}if(cur&&/audio\/v\//.test(au.src)||q.some(x=>x.l))play()};
 // s: chuỗi tiếng Việt, hoặc [['en'|'vi', lời], …]
 const parts=s=>typeof s==='string'?[['vi',s]]:Array.isArray(s)?s.filter(x=>x[1]):[];
