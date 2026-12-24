@@ -421,3 +421,226 @@ toan:k=>{const {N,wp,rr,any,fmt}=k;return[
 [2,()=>{const p=any([100,200,300,400,500]),c=any([10,20,25,30]);return N('Giải bài toán',wp(`Chiếc cặp giá ${p} nghìn đồng, được giảm ${c}%. Hỏi phải trả bao nhiêu nghìn đồng?`),p-p*c/100,{pad:.4,n:3,unit:'nghìn đồng'})}],
 [2,()=>{const a=rr(4,12),b=rr(3,8),c=rr(2,6);return N('Tính thể tích',wp(`Bể cá hình hộp chữ nhật dài ${a} dm, rộng ${b} dm, cao ${c} dm. Bể chứa đầy được bao nhiêu lít nước?`),a*b*c,{pad:.5,n:3,unit:'lít'})}],
 [3,()=>{const a=rr(4,7)*10,b=rr(3,5)*10,t=rr(2,4);return N('Giải bài toán',wp(`Hai xe đi ngược chiều, cùng lúc, gặp nhau sau ${t} giờ. Vận tốc hai xe là ${a} km/giờ và ${b} km/giờ. Quãng đường dài bao nhiêu?`),(a+b)*t,{pad:.4,n:3,unit:'km'})}]]}}};
+
+// Ba mức khó: câu 1–10 dễ, 11–15 trung bình, 16–20 khó.
+// tb: số thứ tự (từ 1) các câu mức trung bình trong từng kì của cau, còn lại là dễ. kho: 4 kì, mỗi kì 8 câu Tiếng Việt khó. toanK: các bài toán khó, thường phải làm hai bước.
+{const M=(g,tb,kho,toanK)=>Object.assign(BHC.DE[g],{tb,kho,toanK});
+M(2,[[5,6,7,8,9,14,15,16],[5,6,7,8,10,12,13,14],[1,2,3,5,6,7,14,15],[3,4,5,8,13,14,15,16]],[`Ghép chữ c, chữ a và dấu sắc được tiếng nào?~cá~cà|cạ
+Thêm dấu hỏi vào “co” được tiếng nào?~cỏ~cò|cọ
+Bỏ dấu thanh của “bé” được tiếng nào?~be~bê|bè
+Tiếng nào có dấu thanh khác hai tiếng còn lại?~cò~cá|bé
+Đổi chữ b trong “bò” thành chữ c được tiếng nào?~cò~co|có
+“bờ hồ” có mấy dấu huyền?~2~1|3
+Từ nào có hai tiếng cùng âm đầu?~be bé~bờ hồ|ca nô
+Câu “Bé có cá.” có mấy tiếng mang dấu sắc?~3~2|1`,
+`Ghép âm nh với “ỏ” được tiếng nào?~nhỏ~ngỏ|thỏ
+Tiếng nào không có vần ai?~tay~tai|mai
+Điền vào chỗ trống: con …é~ngh~ng|g
+Điền vào chỗ trống: cái …ìm~k~c|q
+Câu đố: Con gì tai dài, thích ăn cà rốt?~con thỏ~con khỉ|con chó
+Đổi vần an của “bàn” thành vần ai được tiếng nào?~bài~bày|bào
+Từ nào không chỉ con vật?~cái chổi~con khỉ|con nghé
+Xếp “chợ, đi, mẹ” thành câu nào?~Mẹ đi chợ.~Chợ đi mẹ.|Đi mẹ chợ.`,
+`Câu đố: Cây gì thân có nhiều đốt, lá nhọn, dùng làm đũa?~cây tre~cây chuối|cây bàng
+Từ nào khác nhóm với hai từ còn lại?~quả cam~cái bút|quyển vở
+Điền vào chỗ trống: …ường học~tr~ch|t
+Trong câu “Vườn nhà bà có chuối chín.”, tiếng nào có vần uôi?~chuối~vườn|chín
+Xếp “đang, bé, ngủ” thành câu nào?~Bé đang ngủ.~Ngủ đang bé.|Đang ngủ bé.
+Điền vào chỗ trống: quyển …ách~s~x|ch
+Vì sao cần che ô khi trời mưa?~để không bị ướt~để cao hơn|để chạy nhanh
+Bạn đánh rơi bút. Em nên làm gì?~nhặt trả bạn~cất làm của mình|đi chỗ khác`,
+`Xếp “trường, đến, em” thành câu nào?~Em đến trường.~Trường đến em.|Đến em trường.
+Câu nào dùng dấu câu đúng?~Mấy giờ rồi?~Mấy giờ rồi.|Bạn tên là gì.
+Câu đố: Con gì chăm chỉ, hút nhuỵ hoa làm mật ngọt?~con ong~con kiến|con ruồi
+Cặp từ nào trái nghĩa?~ngày – đêm~to – lớn|vui – mừng
+Câu “Hoa hồng thơm ngát.” nói về điều gì của hoa?~mùi hương~màu sắc|hình dáng
+Quên bút, em nói với bạn thế nào cho lịch sự?~Bạn cho tớ mượn bút nhé.~Đưa bút đây.|Bút của tớ.
+Vì sao nên trồng nhiều cây?~để có bóng mát, không khí trong lành~để đường chật hơn|để có thêm rác
+Từ nào viết sai?~con châu~con trâu|con chim`],
+k=>{const {N,wp,rr,any,pickQ,shuf}=k;return[
+[0,()=>{const a=rr(2,5),b=rr(1,4),c=rr(1,a+b-1);return N('Giải bài toán',wp(`Lan có ${a} cái kẹo, Hà có ${b} cái kẹo. Hai bạn cho em bé ${c} cái. Hỏi hai bạn còn lại mấy cái kẹo?`),a+b-c,{n:3})}],
+[0,()=>{const a=rr(1,6),b=rr(1,9-a);return N('Tìm số bí mật',wp(`Số nào cộng với ${a} thì bằng ${a+b}?`),b,{n:3})}],
+[0,()=>{const s=rr(0,4);return N('Tìm số tiếp theo',wp(`${s}, ${s+2}, ${s+4}, … Số tiếp theo là số nào?`),s+6,{n:3})}],
+[0,()=>{const a=rr(1,4),b=a+rr(3,6);return N('Trả lời câu hỏi',wp(`Có mấy số lớn hơn ${a} và bé hơn ${b}?`),b-a-1,{n:3})}],
+[0,()=>{const a=rr(2,4),b=rr(2,5);return N('Giải bài toán',wp(`Nam cho bạn ${a} viên bi thì còn ${b} viên bi. Hỏi lúc đầu Nam có mấy viên bi?`),a+b,{n:3})}],
+[0,()=>{const a=rr(2,4),b=rr(2,5);return N('Giải bài toán',wp(`An đứng trong hàng. Trước An có ${a} bạn, sau An có ${b} bạn. Hỏi cả hàng có mấy bạn?`),a+b+1,{n:3})}],
+[2,()=>{const a=rr(2,5),b=rr(1,4),c=rr(1,a+b-1);return N('Tính',wp(`${a*10} + ${b*10} − ${c*10} bằng bao nhiêu?`),(a+b-c)*10,{n:3})}],
+[2,()=>{const a=rr(1,5),b=rr(1,4);return N('Tìm số bí mật',wp(`Số có hai chữ số, chữ số hàng chục là ${a}, chữ số hàng đơn vị lớn hơn chữ số hàng chục ${b} đơn vị. Đó là số nào?`),a*10+a+b,{n:3})}],
+[2,()=>{const [t,r]=any([['lớn nhất có hai chữ số khác nhau',98],['bé nhất có hai chữ số giống nhau',11],['lớn nhất có hai chữ số',99],['bé nhất có hai chữ số',10]]);return N('Trả lời câu hỏi',wp(`Số ${t} là số nào?`),r,{n:3})}],
+[3,()=>{const a=rr(2,4)*10+rr(1,4),b=rr(1,3)*10+rr(1,4),c=rr(1,2)*10;return N('Giải bài toán',wp(`Vườn có ${a} cây cam và ${b} cây bưởi. Bố bán đi ${c} cây. Hỏi trong vườn còn lại bao nhiêu cây?`),a+b-c,{n:3})}]]});
+M(3,[[5,6,8,9,11,12,14,15],[1,2,3,9,12,13,15,16],[1,2,4,5,6,9,13,14],[3,4,9,10,11,13,15,16]],[`Dòng nào chỉ gồm từ chỉ hoạt động?~chạy, hát, vẽ~chạy, bút, vở|xinh, cao, hát
+Câu “Cô giáo dạy chúng em tập viết.” có từ nào chỉ người?~cô giáo~dạy|tập viết
+Câu “Chú mèo lông trắng đang ngủ.” có từ nào chỉ đặc điểm?~trắng~mèo|ngủ
+Từ nào thay được từ “chăm chỉ” trong câu “Lan học chăm chỉ.”?~siêng năng~xinh đẹp|cao lớn
+Tên nào đứng đầu theo thứ tự bảng chữ cái?~An~Bình|Chi
+Dòng nào xếp tên đúng thứ tự bảng chữ cái?~Dũng, Hà, Lan~Lan, Dũng, Hà|Hà, Dũng, Lan
+Từ nào có tiếng “học” và chỉ người?~học sinh~học bài|lớp học
+Câu đố: Cái gì có kim mà chẳng khâu bao giờ?~đồng hồ~cái kéo|máy khâu`,
+`Câu nào theo mẫu “Ai là gì?”?~Bố em là thợ xây.~Bố em xây nhà.|Bố em rất khoẻ.
+Câu “Bà kể chuyện.” trả lời cho câu hỏi nào?~Bà làm gì?~Bà là ai?|Bà thế nào?
+Cặp từ nào trái nghĩa?~dày – mỏng~dày – cao|nhanh – chạy
+Cặp từ nào có nghĩa giống nhau?~chăm sóc – chăm lo~vui – buồn|xa – gần
+Trong câu “Bé Hà hiền như cô Tấm.”, bé Hà được so với ai?~cô Tấm~bà|mẹ
+Anh trai của bố, em gọi là gì?~bác~cậu|dì
+Câu nào tả đặc điểm của đồ vật?~Chiếc cặp màu xanh.~Em đeo cặp.|Đây là cặp của em.
+Điền vào chỗ trống: …a đình~gi~d|r`,
+`Câu nào có từ ngữ trả lời câu hỏi “Khi nào?”?~Tối nay, nhà em xem phim.~Nhà em ở Huế.|Em thích xem phim.
+“Mặt trăng tròn như chiếc đĩa bạc.” Mặt trăng được so với gì?~chiếc đĩa bạc~mặt trời|bầu trời
+Cần thêm mấy dấu phẩy vào câu “Vườn có cam chuối bưởi và xoài.”?~2~1|3
+Dòng nào chỉ gồm từ chỉ thời tiết?~nắng, mưa, bão~nắng, sông, núi|mưa, cây, bão
+Câu đố: Mùa gì lá vàng rơi, em tới trường khai giảng?~mùa thu~mùa hạ|mùa xuân
+Từ nào viết sai?~xuy nghĩ~suối chảy|xe máy
+Từ nào tả âm thanh?~rì rào~xanh ngắt|mênh mông
+Vì sao không nên hái hoa ở công viên?~để giữ cảnh đẹp chung~vì hoa rất nặng|vì cây rất cao`,
+`Trong câu “Em rửa tay để giữ vệ sinh.”, phần “để giữ vệ sinh” trả lời câu hỏi nào?~Để làm gì?~Khi nào?|Ở đâu?
+Trong câu “Vì mưa to, đường bị ngập.”, phần “Vì mưa to” trả lời câu hỏi nào?~Vì sao?~Ở đâu?|Để làm gì?
+“Chậm như rùa” nói về người thế nào?~rất chậm chạp~rất khoẻ|rất nhanh
+“Nhanh như sóc” nói về người thế nào?~rất nhanh nhẹn~rất hiền|rất lười
+“Công cha như núi Thái Sơn” nói điều gì?~công lao của cha rất lớn~cha sống trên núi|núi rất đẹp
+Dòng nào chỉ gồm từ chỉ nghề nghiệp?~bác sĩ, thợ may, giáo viên~bác sĩ, bệnh viện, thuốc|thợ may, áo, kim
+Từ nào khác nhóm với hai từ còn lại?~xe đạp~sông|núi
+Câu nào viết đúng?~Hè này, em ra Hà Nội.~Hè này, em ra hà nội.|hè này, em ra Hà Nội.`],
+k=>{const {N,wp,rr,any,shuf}=k;return[
+[0,()=>{const a=rr(12,30),b=rr(5,20);return N('Giải bài toán',wp(`Lan hái được ${a} bông hoa. Mai hái được nhiều hơn Lan ${b} bông. Hỏi cả hai bạn hái được bao nhiêu bông hoa?`),2*a+b,{pad:1})}],
+[0,()=>{const a=rr(12,40),b=rr(11,45);return N('Tìm số bí mật',wp(`Một số trừ đi ${a} thì bằng ${b}. Số đó là số nào?`),a+b,{pad:1})}],
+[0,()=>{const a=rr(2,20),d=any([3,4]);return N('Tìm số tiếp theo',wp(`${[0,1,2,3].map(i=>a+i*d).join(', ')}, … Số tiếp theo là số nào?`),a+4*d,{n:3})}],
+[0,()=>{const b=rr(6,9),a=b+rr(24,31),c=rr(2,9);return N('Giải bài toán',wp(`Năm nay mẹ ${a} tuổi, con ${b} tuổi. Hỏi ${c} năm nữa mẹ hơn con bao nhiêu tuổi?`),a-b,{n:3})}],
+[0,()=>{const a=rr(5,30),b=a+rr(6,18);return N('Trả lời câu hỏi',wp(`Từ ${a} đến ${b} có tất cả bao nhiêu số?`),b-a+1,{n:3})}],
+[0,()=>{const a=rr(40,60),b=rr(10,18),c=rr(8,20);return N('Giải bài toán',wp(`Thùng có ${a} lít dầu. Lần đầu lấy ra ${b} lít, lần sau lấy ra ${c} lít. Hỏi thùng còn lại bao nhiêu lít dầu?`),a-b-c,{pad:1,unit:'lít'})}],
+[2,()=>{const a=rr(4,9),b=rr(3,12);return N('Giải bài toán',wp(`Có ${a} bàn, mỗi bàn 5 bạn ngồi, và ${b} bạn đứng. Hỏi có tất cả bao nhiêu bạn?`),a*5+b,{pad:1})}],
+[2,()=>{const a=rr(4,9),b=rr(1,6);return N('Giải bài toán',wp(`Mẹ có ${a*2} quả cam, chia đều vào 2 đĩa. Bé lấy thêm ${b} quả bỏ vào đĩa thứ nhất. Hỏi đĩa thứ nhất có mấy quả cam?`),a+b,{n:3})}],
+[2,()=>{const d=shuf([1,2,3,4,5,6,7,8,9]).slice(0,3),x=rr(0,1),s=d.slice().sort((a,b)=>x?b-a:a-b);return N('Lập số',wp(`Dùng cả ba chữ số ${d.join(', ')} để viết số ${x?'lớn':'bé'} nhất có ba chữ số. Đó là số nào?`),+s.join(''),{pad:1})}],
+[3,()=>{const a=rr(150,350),b=rr(20,90),c=rr(10,60);return N('Giải bài toán',wp(`Kho có ${a} bao gạo. Người ta nhập thêm ${b} bao rồi bán đi ${c} bao. Hỏi kho còn bao nhiêu bao gạo?`),a+b-c,{pad:1})}]]});
+M(4,[[3,5,6,8,9,12,14,15],[2,3,5,6,7,8,13,16],[1,2,3,4,6,13,15,16],[1,2,3,4,6,12,14,16]],[`Dòng nào chỉ gồm các từ có nghĩa giống nhau?~chăm chỉ, siêng năng, cần cù~chăm chỉ, lười biếng, cần cù|siêng năng, thông minh, cao lớn|cần cù, vui vẻ, hiền lành
+Cặp từ nào trái nghĩa?~khó khăn – thuận lợi~khó khăn – vất vả|to – lớn|vui – cười
+“Trẻ cậy cha, già cậy con.” có cặp từ trái nghĩa nào?~trẻ – già~cha – cậy|cậy – con|trẻ – cha
+“Lên thác xuống ghềnh” có cặp từ trái nghĩa nào?~lên – xuống~thác – ghềnh|lên – thác|xuống – ghềnh
+Từ nào thay được từ “nhìn” trong câu “Bé nhìn mẹ nấu cơm.”?~xem~nghe|ăn|gọi
+Trong câu “Đàn bò gặm cỏ trên đồi xanh.”, từ nào chỉ đặc điểm?~xanh~gặm|đồi|cỏ
+“Học, học nữa, học mãi” nghĩa là gì?~học suốt đời~chỉ học ở trường|học một lần rồi thôi|học thật nhanh
+“Một con ngựa đau, cả tàu bỏ cỏ” nói về điều gì?~tình đoàn kết, thương nhau~cách nuôi ngựa|ngựa lười ăn|cỏ không ngon`,
+`“Những giọt sương long lanh như hạt ngọc.” Sương giống hạt ngọc ở điểm nào?~long lanh~màu xanh|rất to|rất nặng
+Chọn hình ảnh hợp nhất: Tiếng suối trong như …~tiếng hát~tảng đá|ngọn núi|đám mây
+Câu nào là câu khiến?~Nam hãy học bài đi!~Nam học bài chưa?|Nam đang học bài.|Nam không học bài.
+Câu “Bạn giúp tớ một tay được không?” dùng để làm gì?~nhờ giúp đỡ~kể chuyện|khen ngợi|chê trách
+“Cảnh vật nơi đây mới đẹp làm sao!” là kiểu câu gì?~câu cảm~câu hỏi|câu khiến|câu kể
+Từ nào viết sai?~suất sắc~sung sướng|xinh xắn|sôi nổi
+Quê hương được ví như “chùm khế ngọt” vì sao?~vì quê hương gần gũi, ngọt ngào~vì quê hương xa lạ|vì quê nào cũng trồng khế|vì khế rất chua
+Dòng nào chỉ gồm cảnh vật làng quê?~cây đa, bến nước, sân đình~tàu vũ trụ, mặt trăng, vì sao|bàn, ghế, bảng đen|nhà cao tầng, đèn đỏ, xe buýt`,
+`Điền dấu nào vào chỗ trống: Mẹ dặn … “Con nhớ ăn sáng nhé!”~dấu hai chấm~dấu chấm|dấu phẩy|dấu chấm hỏi
+Câu nào có cả từ ngữ chỉ thời gian và nơi chốn?~Sáng nay, ngoài vườn, hoa nở.~Hoa nở rất đẹp.|Sáng nay, hoa nở.|Ngoài vườn, hoa nở.
+Câu nào tả sự vật như con người?~Cô mây khoác áo hồng đi chơi.~Mây có màu hồng.|Mây trôi trên trời.|Trời nhiều mây.
+“Có công mài sắt, có ngày nên kim” khuyên ta điều gì?~kiên trì sẽ thành công~mài thật nhiều sắt|mua kim mới|làm nghề thợ rèn
+Dòng nào viết đúng tên riêng?~Nguyễn Du, Hà Nội, sông Hồng~Nguyễn du, Hà Nội, sông Hồng|nguyễn Du, Hà nội, sông Hồng|Nguyễn Du, hà Nội, sông hồng
+Trong câu “Để khoẻ mạnh, em chạy bộ mỗi sáng.”, phần “Để khoẻ mạnh” trả lời câu hỏi nào?~Để làm gì?~Khi nào?|Ở đâu?|Bằng gì?
+Từ nào không chỉ người hoạt động nghệ thuật?~bác sĩ~ca sĩ|hoạ sĩ|nhạc sĩ
+“Góp gió thành bão” nghĩa là gì?~nhiều việc nhỏ góp lại thành việc lớn~gió thổi rất mạnh|trời sắp có bão|nên tránh gió`,
+`Câu hỏi nào hợp với phần “bằng sự kiên trì” trong câu “Nam thắng bằng sự kiên trì.”?~Nam thắng bằng gì?~Nam thắng khi nào?|Nam thắng ở đâu?|Ai thắng?
+“Uống nước nhớ nguồn” khuyên ta điều gì?~biết ơn người đã giúp mình~uống nhiều nước|đi tìm con suối|không uống nước lã
+Câu nào còn thiếu dấu phẩy?~Chiều về đàn trâu đủng đỉnh qua đê.~Em thích đọc sách.|Mẹ là cô giáo.|Nam đá bóng rất giỏi.
+“Cánh đồng lúa như tấm thảm vàng.” so sánh hai sự vật nào?~cánh đồng lúa và tấm thảm~lúa và cánh đồng|tấm thảm và màu vàng|cánh đồng và ngôi nhà
+Dòng nào chỉ gồm từ có nghĩa giống “đẹp”?~xinh, tươi đẹp, lộng lẫy~xinh, xấu, tươi đẹp|to, cao, lớn|vui, xinh, hiền
+Trong câu “Bác gió gõ cửa gọi bé dậy.”, từ nào cho thấy gió được tả như người?~gõ cửa, gọi~bé|cánh cửa|dậy
+Từ nào viết sai?~chông nom~trông chờ|chăm chú|trò chơi
+“Đi một ngày đàng, học một sàng khôn” nghĩa là gì?~đi nhiều thì hiểu biết nhiều~đi xa thì mệt|nên mua cái sàng|chỉ nên ở nhà`],
+k=>{const {N,wp,rr,any}=k;return[
+[0,()=>{const a=rr(12,25),b=rr(2,4);return N('Giải bài toán',wp(`Bút chì có ${a} cái. Bút màu nhiều gấp ${b} lần bút chì. Hỏi cả hai loại có bao nhiêu cái?`),a*(b+1),{pad:1})}],
+[0,()=>{const n=rr(3,6),t=rr(4,9),m=n+rr(1,3);return N('Giải bài toán',wp(`${n} hộp như nhau đựng ${n*t} cái bánh. Hỏi ${m} hộp như thế đựng bao nhiêu cái bánh?`),m*t,{pad:1})}],
+[0,()=>{const x=rr(4,9),a=rr(3,8),b=rr(5,20);return N('Tìm số bí mật',wp(`Lấy một số nhân với ${a}, rồi cộng thêm ${b} thì được ${x*a+b}. Số đó là số nào?`),x,{pad:1})}],
+[0,()=>{const t=rr(3,8),n=rr(5,9);return N('Giải bài toán',wp(`Đoạn đường dài ${t*n} m. Người ta trồng cây ở cả hai đầu đường, cây nọ cách cây kia ${t} m. Hỏi trồng được bao nhiêu cây?`),n+1,{n:3})}],
+[0,()=>{const a=rr(6,9),b=rr(4,5),c=rr(3,9);return N('Giải bài toán',wp(`Năm nay con ${a} tuổi, tuổi bố gấp ${b} lần tuổi con. Hỏi ${c} năm nữa bố bao nhiêu tuổi?`),a*b+c,{pad:1})}],
+[0,()=>{const a=rr(4,9),b=rr(5,9),c=rr(2,4);return N('Giải bài toán',wp(`Có ${a*b*c} quyển vở xếp đều vào ${a} chồng. Mỗi chồng lại chia đều cho ${c} bạn. Hỏi mỗi bạn được bao nhiêu quyển vở?`),b,{pad:1})}],
+[1,()=>{const x=rr(4,8),n=rr(5,9),r=rr(1,x-1);return N('Giải bài toán',wp(`Có ${n*x+r} người qua sông, mỗi thuyền chở được nhiều nhất ${x} người. Hỏi cần ít nhất mấy thuyền?`),n+1,{n:3})}],
+[1,()=>{const a=rr(5,9),b=rr(6,15),r=rr(1,a-1);return N('Tìm số bí mật',wp(`Một số chia cho ${a} được ${b}, dư ${r}. Số đó là số nào?`),a*b+r,{pad:1})}],
+[2,()=>{const a=rr(4,9);return N('Tính diện tích',wp(`Hình vuông có chu vi ${a*4} cm. Diện tích hình vuông là bao nhiêu?`),a*a,{pad:1,unit:'cm²'})}],
+[2,()=>{const a=rr(5,15),b=rr(2,4);return N('Tính chu vi',wp(`Hình chữ nhật rộng ${a} m, chiều dài gấp ${b} lần chiều rộng. Chu vi là bao nhiêu?`),2*a*(b+1),{pad:1,unit:'m'})}]]});
+M(5,[[5,8,9,11,13,14,15,16],[1,2,3,8,10,11,13,15],[1,2,5,6,7,8,9,14],[2,3,4,5,6,7,12,13]],[`Trong câu “Những cánh buồm trắng lướt nhẹ trên sông.”, dòng nào chỉ gồm danh từ?~cánh buồm, sông~trắng, nhẹ|lướt, sông|cánh buồm, lướt
+Câu nào có danh từ riêng?~Em yêu sông Hương.~Em yêu dòng sông.|Dòng sông rất rộng.|Sông chảy ra biển.
+Từ “suy nghĩ” trong câu “Những suy nghĩ của em rất hay.” là từ loại gì?~danh từ~động từ|tính từ|danh từ riêng
+Từ nào là động từ chỉ tình cảm?~yêu~chạy|đá|viết
+“Thương người như thể thương thân” khuyên ta điều gì?~yêu người khác như yêu chính mình~chỉ thương bản thân|không giúp ai cả|chỉ thương người nhà
+Dòng nào viết đúng cả hai tên riêng?~sông Cửu Long, núi Bà Đen~sông cửu long, núi Bà Đen|sông Cửu long, núi Bà đen|sông cửu Long, núi bà Đen
+Từ nào trái nghĩa với “nhân hậu”?~tàn ác~hiền lành|phúc hậu|nhân từ
+“Cây ngay không sợ chết đứng” nói về ai?~người sống ngay thẳng~người trồng cây|người nhút nhát|người khoẻ mạnh`,
+`“Bụi tre nghiêng mình soi bóng xuống ao.” Từ ngữ nào cho thấy tre được nhân hoá?~nghiêng mình soi bóng~bụi tre|xuống ao|bụi tre xuống ao
+“Lửa thử vàng, gian nan thử sức” ý nói gì?~khó khăn rèn luyện con người~vàng rất quý|lửa rất nóng|nên tránh việc khó
+Dòng nào có đủ danh từ, động từ, tính từ?~học sinh, viết, chăm chỉ~học sinh, bàn, ghế|viết, đọc, chạy|xanh, cao, đẹp
+Từ nào chỉ màu trắng ở mức độ cao nhất?~trắng tinh~hơi trắng|trăng trắng|trắng
+Câu nào nhân hoá bằng cách trò chuyện với sự vật?~Trâu ơi, ra đồng cày với ta nhé!~Con trâu gặm cỏ.|Con trâu đen như than.|Trâu rất khoẻ.
+“Chớ thấy sóng cả mà rã tay chèo” khuyên ta điều gì?~không nản chí trước khó khăn~không đi thuyền|tránh xa biển|chèo thật nhanh
+Từ nào viết sai?~xẵn sàng~xúc động|sáng sủa|sum họp
+Trong câu “Nam chạy rất nhanh.”, từ nào là tính từ?~nhanh~Nam|chạy|rất`,
+`Chủ ngữ của câu “Trên cành cao, những chú chim non ríu rít gọi nhau.” là gì?~những chú chim non~trên cành cao|ríu rít gọi nhau|cành cao
+Vị ngữ của câu “Cả đàn ong đang cần mẫn hút mật.” là gì?~đang cần mẫn hút mật~cả đàn ong|mật|đàn ong đang
+Trong câu “Nhờ bạn giúp đỡ, Hùng tiến bộ.”, trạng ngữ chỉ gì?~nguyên nhân~thời gian|nơi chốn|mục đích
+Thêm trạng ngữ chỉ nơi chốn: …, trẻ em thả diều.~Trên bờ đê~Chiều nay|Vì có gió|Để vui chơi
+Câu nào có hai trạng ngữ?~Sáng nay, trên sân trường, chúng em múa hát.~Sáng nay, chúng em múa hát.|Chúng em múa hát.|Trên sân trường, các bạn nhảy dây.
+Câu “Hà Nội là thủ đô của nước ta.” dùng để làm gì?~giới thiệu~hỏi|yêu cầu|bộc lộ cảm xúc
+“Gan vàng dạ sắt” nói về phẩm chất gì?~dũng cảm, kiên định~giàu có|tham lam|khéo tay
+Từ nào không cùng nghĩa với “dũng cảm”?~cẩn thận~gan dạ|can trường|quả cảm`,
+`“Tốt gỗ hơn tốt nước sơn” khuyên ta điều gì?~coi trọng phẩm chất hơn vẻ ngoài~mua gỗ tốt|sơn nhà cho đẹp|không dùng đồ gỗ
+Thành ngữ nào nói về sự chia sẻ, giúp đỡ?~Nhường cơm sẻ áo~Ăn không ngồi rồi|Nước đổ lá khoai|Đứng núi này trông núi nọ
+Trong câu “Bằng đôi tay khéo léo, bà đan chiếc giỏ.”, trạng ngữ chỉ gì?~phương tiện~nơi chốn|thời gian|mục đích
+Chủ ngữ của câu “Dưới ánh trăng, dòng sông lấp lánh.” là gì?~dòng sông~ánh trăng|dưới ánh trăng|lấp lánh
+Dấu gạch ngang trong câu “Cầu Long Biên – cây cầu trăm tuổi – nằm ở Hà Nội.” dùng để làm gì?~đánh dấu phần chú thích~đánh dấu lời đối thoại|đánh dấu các ý liệt kê|kết thúc câu
+“Sông có khúc, người có lúc” khuyên ta điều gì?~không nản lòng khi gặp khó~không nên đi sông|sông rất dài|nên hay thay đổi
+Câu nào sai vì thiếu chủ ngữ?~Qua câu chuyện khuyên em chăm học.~Câu chuyện khuyên em chăm học.|Em thích câu chuyện này.|Câu chuyện rất hay.
+Câu nào tả con mèo sinh động nhất?~Đôi mắt mèo tròn xoe như hai hòn bi ve.~Con mèo có mắt.|Mèo là con vật.|Nhà em có mèo.`],
+k=>{const {N,wp,rr,any,fmt,pickQ,fr}=k;return[
+[0,()=>{const a=rr(3,6),x=rr(6,9),b=rr(2,4),y=rr(3,5);return N('Giải bài toán',wp(`Lan mua ${a} quyển vở, mỗi quyển ${fmt(x*1000)} đồng, và ${b} cái bút, mỗi cái ${fmt(y*1000)} đồng. Lan đưa cô bán hàng ${fmt(100000)} đồng. Hỏi cô trả lại bao nhiêu đồng?`),100000-(a*x+b*y)*1000,{pad:1,unit:'đồng'})}],
+[0,()=>{const [t,r]=any([['lớn nhất có năm chữ số khác nhau',98765],['bé nhất có năm chữ số khác nhau',10234],['lớn nhất có sáu chữ số khác nhau',987654],['chẵn lớn nhất có năm chữ số khác nhau',98764],['lẻ bé nhất có năm chữ số khác nhau',10235]]);return N('Lập số',wp(`Số ${t} là số nào?`),r,{pad:1})}],
+[0,()=>{const a=rr(2,8),b=rr(1,9),c=rr(1,9);return N('Đổi đơn vị',wp(`${a} tấn ${b} tạ ${c} yến bằng bao nhiêu ki-lô-gam?`),a*1000+b*100+c*10,{pad:1,unit:'kg'})}],
+[0,()=>{const w=rr(6,20),m=rr(2,4);return N('Tính diện tích',wp(`Thửa ruộng hình chữ nhật có chiều rộng ${w} m, chiều dài gấp ${m} lần chiều rộng. Diện tích thửa ruộng là bao nhiêu?`),w*w*m,{pad:1,unit:'m²'})}],
+[0,()=>{const t=rr(4,9),n=rr(20,45);return N('Giải bài toán',wp(`Quanh hồ có đường đi dài ${t*n} m. Người ta trồng cây kín một vòng, cây nọ cách cây kia ${t} m. Hỏi trồng được bao nhiêu cây?`),n,{pad:1})}],
+[0,()=>{const n=rr(3,6),t=rr(12,30),x=rr(2,4);return N('Giải bài toán',wp(`Cứ ${n} thùng như nhau đựng ${n*t} kg táo. Đã bán ${x} thùng ở quầy một và ${x+1} thùng ở quầy hai. Hỏi đã bán bao nhiêu ki-lô-gam táo?`),(2*x+1)*t,{pad:1,unit:'kg'})}],
+[1,()=>{const w=rr(5,18),h=rr(2,8);return N('Tính diện tích',wp(`Hình chữ nhật có chu vi ${2*(2*w+h)} m, chiều dài hơn chiều rộng ${h} m. Diện tích là bao nhiêu?`),w*(w+h),{pad:1,unit:'m²'})}],
+[1,()=>{const c=rr(6,12),h=rr(24,30),n=rr(2,5);return N('Giải bài toán',wp(`Hiện nay tổng số tuổi của hai mẹ con là ${2*c+h}, mẹ hơn con ${h} tuổi. Hỏi ${n} năm nữa con bao nhiêu tuổi?`),c+n,{n:3})}],
+[2,()=>{const m=rr(20,60),a=rr(1,9),b=rr(1,9);return N('Tìm số bí mật',wp(`Trung bình cộng của ba số là ${m}. Hai số trong đó là ${m-a} và ${m-b}. Số còn lại là số nào?`),m+a+b,{pad:1})}],
+[2,()=>{const q=any([3,5,7]),p=rr(1,q-1),u=rr(6,15);return N('Giải bài toán',wp(`Tấm vải dài ${q*u} m. Đã may hết ${fr(p,q)} tấm vải. Hỏi còn lại bao nhiêu mét vải?`),(q-p)*u,{pad:1,unit:'m'})}],
+[3,()=>{const [a,b]=any([[2,3],[2,5],[3,4],[2,7],[4,5]]),r=[a*b-a-b,a*b];return pickQ('Giải bài toán',wp(`Hà đọc một quyển truyện. Ngày đầu đọc ${fr(1,a)} quyển, ngày sau đọc ${fr(1,b)} quyển. Hỏi còn mấy phần quyển truyện chưa đọc?`),fr(...r),[fr(a+b,a*b),fr(2,a+b),fr(r[0]+1,a*b)])}]]});
+M(6,[[4,6,7,8,9,11,15,16],[2,3,4,5,6,7,8,15],[1,2,3,4,5,6,7,16],[1,2,3,4,5,6,7,15]],[`Từ nào thay được từ “chết” khi nói trang trọng về một anh hùng?~hi sinh~toi mạng|bỏ mạng|tiêu đời
+Câu nào có từ “chạy” dùng theo nghĩa gốc?~Bé chạy trên sân.~Đồng hồ chạy nhanh.|Tàu chạy trên đường ray.|Mẹ chạy ăn từng bữa.
+Từ “đậu” trong “hạt đậu” và “chim đậu trên cành” có quan hệ gì?~đồng âm nhưng khác nghĩa~đồng nghĩa|trái nghĩa|một từ có nhiều nghĩa
+Dòng nào gồm các từ đồng nghĩa?~mẹ, má, u~ăn, xơi, nhà|to, nhỏ, lớn|chạy, xanh, đi
+“Cày sâu cuốc bẫm” chỉ điều gì?~chăm chỉ làm ruộng~lười biếng|đi chơi xa|học giỏi
+“Chết vinh còn hơn sống nhục” có những cặp từ trái nghĩa nào?~chết – sống, vinh – nhục~chết – vinh, sống – nhục|còn – hơn, chết – sống|vinh – sống, chết – nhục
+Từ “xuân” trong câu “Bà đã bảy mươi xuân.” nghĩa là gì?~tuổi~mùa xuân|tươi trẻ|hoa đào
+Tiếng “hữu” trong từ nào có nghĩa là bạn?~hữu nghị~hữu ích|hữu hiệu|hữu dụng`,
+`Câu “Tuy ốm nhưng Mai vẫn đi học vì nhớ lớp.” có mấy kết từ?~3~1|2|4
+“Mèo con ngã. Mẹ liếm lông cho nó.” Từ “nó” thay cho từ ngữ nào?~mèo con~mẹ|lông|liếm
+Cách viết nào tránh được lặp từ?~Lan về quê. Bạn ấy rất vui.~Lan về quê. Lan rất vui.|Lan về quê. Lan vui lắm.|Lan về quê, Lan vui.
+Chọn cặp từ nối: … nhà nghèo … bạn ấy học rất giỏi.~Tuy … nhưng …~Vì … nên …|Nếu … thì …|Nhờ … mà …
+Chọn cặp từ nối: … bạn ấy hát hay … bạn ấy còn múa đẹp.~Không những … mà …~Vì … nên …|Nếu … thì …|Tuy … nhưng …
+Từ “hay” trong câu “Em học bài hay đọc truyện?” là từ loại gì?~kết từ~tính từ|động từ|danh từ
+“Rừng vàng biển bạc” nói về điều gì?~tài nguyên quý giá, phong phú~rừng toàn vàng thật|biển có màu trắng|đất nước nghèo khó
+Dòng nào gồm các đại từ dùng để hỏi?~ai, gì, nào~tôi, ta, tớ|nó, họ, hắn|đẹp, cao, xanh`,
+`Câu “Vì trời mưa to nên trận đấu bị hoãn.” thuộc loại nào?~câu ghép chỉ nguyên nhân – kết quả~câu ghép chỉ tương phản|câu đơn|câu ghép chỉ điều kiện
+Câu nào không phải câu ghép?~Trên trời, mây trắng bay và tan dần.~Gió thổi, lá rơi.|Em học bài còn anh đọc báo.|Trời tối nên em bật đèn.
+Câu “Nắng lên, sương tan, chim hót vang.” có mấy vế câu?~3 vế~1 vế|2 vế|4 vế
+Ghép “Trời rét. Em vẫn đi học đều.” thành câu nào hợp lí nhất?~Tuy trời rét nhưng em vẫn đi học đều.~Vì trời rét nên em vẫn đi học đều.|Nếu trời rét em đi học đều.|Nhờ trời rét mà em đi học đều.
+Chọn cặp từ: Trời … mưa to, đường … ngập sâu.~càng … càng …~vì … nên …|nếu … thì …|tuy … nhưng …
+Tiếng “công” trong “công bằng” có nghĩa là gì?~không thiên vị~thuộc nhà nước|khéo tay|sức lao động
+Trong câu “Mặt trời mọc, sương tan dần.”, chủ ngữ của vế thứ hai là gì?~sương~mặt trời|mọc|tan dần
+“Ăn quả nhớ kẻ trồng cây” nói về truyền thống nào?~biết ơn~hiếu học|tiết kiệm|dũng cảm`,
+`Câu “Nắng ghé vào cửa lớp xem chúng em học bài.” dùng biện pháp gì?~nhân hoá~so sánh|điệp từ|không có biện pháp nào
+“Nhớ sông, nhớ núi, nhớ người làng xưa.” Lặp từ “nhớ” để làm gì?~nhấn mạnh nỗi nhớ quê~cho câu dài hơn|kể tên sông núi|hỏi đường về làng
+Chọn từ nối: Nam bị đau chân. …, bạn vẫn về tới đích.~Thế nhưng~Vì thế|Nhờ vậy|Ngoài ra
+“Cô vào lớp. Cả lớp đứng dậy chào cô.” Hai câu liên kết bằng cách nào?~lặp từ ngữ~thay thế từ ngữ|dùng từ nối|dùng dấu hai chấm
+Dấu phẩy trong câu “Gió thổi, cây nghiêng.” có tác dụng gì?~ngăn cách hai vế câu ghép~ngăn cách trạng ngữ|ngăn cách các từ cùng loại|kết thúc câu
+Câu “Bạn có thể nói nhỏ hơn không?” dùng với mục đích gì?~yêu cầu một cách lịch sự~hỏi về giọng nói|khen bạn|kể chuyện
+Điền dấu nào vào chỗ trống: Em cần mang … bút, vở và thước.~dấu hai chấm~dấu chấm|dấu chấm hỏi|dấu ngoặc kép
+“Tre già măng mọc” có ý gì?~lớp sau tiếp nối lớp trước~tre rất mau chết|măng ăn rất ngon|nên trồng nhiều tre`],
+k=>{const {N,wp,rr,any,fmt}=k;return[
+[0,()=>{const w=rr(12,45)/10,h=rr(2,5);return N('Tính diện tích',wp(`Hình chữ nhật có chiều rộng ${fmt(w)} m, chiều dài hơn chiều rộng ${h} m. Diện tích là bao nhiêu?`),+(w*(w+h)).toFixed(2),{unit:'m²'})}],
+[0,()=>{const p=rr(1,3),q=any([p+1,2*p+1]),u=rr(5,15);return N('Tìm số bí mật',wp(`Hai số có hiệu là ${(q-p)*u}, số bé bằng ${k.fr(p,q)} số lớn. Số lớn là số nào?`),q*u,{pad:1})}],
+[0,()=>{const n=rr(3,6),d=any([4,6,8]),t=n*d;return N('Giải bài toán',wp(`${n} người đào xong con mương trong ${d} ngày. Nếu có thêm ${n} người nữa cùng làm thì xong trong mấy ngày? (Sức làm như nhau)`),t/(2*n),{n:3,unit:'ngày'})}],
+[0,()=>{const x=rr(12,60)/10,a=rr(2,6),b=rr(11,50)/10;return N('Tìm số bí mật',wp(`Lấy một số nhân với ${a} rồi cộng ${fmt(b)} thì được ${fmt(+(x*a+b).toFixed(2))}. Số đó là số nào?`),x,{pad:1})}],
+[0,()=>{const a=rr(3,9),b=rr(2,a-1);return N('Giải bài toán',wp(`Trên bản đồ tỉ lệ 1 : 1000, mảnh vườn hình chữ nhật dài ${a} cm, rộng ${b} cm. Chu vi thật của mảnh vườn là bao nhiêu mét?`),2*(a+b)*10,{pad:1,unit:'m'})}],
+[0,()=>{const a=rr(15,45)/10,u=rr(5,14)/10;return N('Giải bài toán',wp(`Ngày đầu cửa hàng bán ${fmt(a)} tạ gạo, mỗi ngày sau bán hơn ngày trước đó ${fmt(u)} tạ. Hỏi cả ba ngày đầu bán bao nhiêu tạ gạo?`),+(3*a+3*u).toFixed(2),{pad:1,unit:'tạ'})}],
+[1,()=>{const b=rr(4,12),m=any([2,3]),h=rr(2,6)*2;return N('Tính diện tích',wp(`Thửa ruộng hình thang có đáy bé ${b} m, đáy lớn gấp ${m} lần đáy bé, chiều cao ${h} m. Diện tích là bao nhiêu?`),b*(m+1)*h/2,{pad:1,unit:'m²'})}],
+[1,()=>{const b=rr(4,15),h=rr(3,12);return N('Tính chiều cao',wp(`Hình tam giác có diện tích ${fmt(b*h)} cm², đáy dài ${b*2} cm. Chiều cao là bao nhiêu?`),h,{pad:1,unit:'cm'})}],
+[2,()=>{const c=any([10,20,25]),u=rr(2,9)*20;return N('Giải bài toán',wp(`Sau khi giảm giá ${c}%, chiếc áo còn ${u*(100-c)/20} nghìn đồng. Hỏi lúc đầu chiếc áo giá bao nhiêu nghìn đồng?`),u*5,{pad:1,unit:'nghìn đồng'})}],
+[2,()=>{const a=rr(4,10),b=rr(3,8),c=rr(2,4)*2;return N('Tính thể tích',wp(`Bể hình hộp chữ nhật dài ${a} dm, rộng ${b} dm, cao ${c} dm. Nước trong bể cao bằng ${k.fr(1,2)} chiều cao bể. Hỏi trong bể có bao nhiêu lít nước?`),a*b*c/2,{pad:1,unit:'lít'})}],
+[3,()=>{const v=rr(3,5)*10,w=rr(1,2)*10+v,t=rr(2,4);return N('Giải bài toán',wp(`Xe máy đi trước ô tô ${(w-v)*t} km, vận tốc ${v} km/giờ. Ô tô đuổi theo với vận tốc ${w} km/giờ. Hỏi sau mấy giờ ô tô đuổi kịp xe máy?`),t,{n:3,unit:'giờ'})}],
+[3,()=>{const h=rr(6,8),d=rr(2,4),v=rr(4,6)*10,m=any([15,30]);return N('Giải bài toán',wp(`Ô tô đi từ ${h} giờ đến ${h+d} giờ ${m} phút, giữa đường nghỉ ${m} phút. Vận tốc ô tô là ${v} km/giờ. Quãng đường ô tô đi dài bao nhiêu?`),v*d,{pad:1,unit:'km'})}]]});
+}
