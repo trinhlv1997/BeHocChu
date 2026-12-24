@@ -361,5 +361,7 @@ T('Vận tốc, quãng đường, thời gian',['v = s : t, s = v × t, t = s : 
 const make=(g,i,seen=[])=>{const qs=GR[g].L[i].q,c=seen.c||(seen.c={}),k0=g+'.'+i,t=c[k0]=(c[k0]??rnd(qs.length))+1;let q;for(let k=0;k<60;k++){q=(k<30?qs[t%qs.length]:any(qs))();if(!seen.includes(q.key))break}return q};
 const seeded=(g,i,s)=>{let a=s>>>0;RND=()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  try{for(let k=0;k<80;k++){const q=any(GR[g].L[i].q)();if(q.t==='pick'&&!q.clips)return q}return null}finally{RND=Math.random}};
-return{GR,make,seeded,txt,EX:[['Thi Hương','Cử nhân'],['Thi Hội','Tiến sĩ'],['Thi Đình','Trạng nguyên']]};
+// dùng cho phòng thi: chạy f với bộ số ngẫu nhiên cố định theo s, nên cùng một đề luôn ra cùng câu
+const withSeed=(s,f)=>{let a=s>>>0;RND=()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return f()}finally{RND=Math.random}};
+return{GR,make,seeded,withSeed,kit:{N,wp,pickQ,rr,any,shuf,fmt,fr},txt,EX:[['Thi Hương','Cử nhân'],['Thi Hội','Tiến sĩ'],['Thi Đình','Trạng nguyên']]};
 };
