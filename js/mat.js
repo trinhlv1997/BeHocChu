@@ -1,73 +1,77 @@
 // Hình cầu thủ kiểu huy hiệu (viền đậm, màu phẳng) vẽ bằng SVG. BHC.MAT(tên, mã nước) ra hình; bỏ mã nước thì mặc áo bí mật.
 // Mỗi người: da(1 sáng … 5 nâu đậm) tóc màu-tóc râu thêm | nửa-rộng-má nửa-rộng-hàm cằm mắt(t to, v vừa, h hẹp) xếch mũi môi lông-mày tuổi(0–3) | dáng nét-mặt
+// phần cuối là tỉ lệ riêng: W má, J hàm, L cằm (cộng thêm), es mắt, ns/nl mũi rộng/dài, mw miệng, ts tai, bd hạ mày, hh cao tóc, ak áo thủ môn,
+// f… dấu hiệu: A băng đội trưởng, S hình xăm, T băng cổ tay, D lúm đồng tiền, C cằm chẻ, F ngọn tóc vàng, R má đỏ, L áo dài tay, V cổ chữ V
 // thêm: b băng đô, c cười tươi, x mắt xanh, l mắt xanh lá, n nữ, h tàn nhang, k khuyên tai. Nét mặt: c cười, o hò reo, w nháy mắt, - mỉm cười
 (()=>{
 const DA=[0,'#fbdcc0','#f3c69c','#dca677','#a9714a','#7d5136'],DD=[0,'#e8af8c','#d59a69','#b97e4e','#83502f','#583320'],DS=[0,'#fff0e0','#fddcb9','#f0c295','#c68d62','#9b6a4b'],NE=[0,'#8a4a33','#7c4226','#653418','#3a1c0e','#26110a'],
  TOC={d:['#29242b','#0d0b0f','#7b7488'],n:['#55331f','#26150c','#9a6a48'],s:['#8d6239','#44290f','#cf9f6c'],v:['#ecc65a','#94691a','#fff0ae'],c:['#d17533','#7d3d10','#ffb473'],x:['#8d867e','#4b4641','#cfc8bf']};
-const P=Object.fromEntries(`Nguyễn Quang Hải:2 vuot d - c|43 33 184 h 1 9 5 4 0|bong c
-Nguyễn Công Phượng:2 song d - -|42 31 186 v 1 9 6 5 0|dam o
-Đặng Văn Lâm:1 re n lun -|42 33 190 v 0 8 5 5 0|gang -
-Nguyễn Tiến Linh:2 vuot d - -|42 32 188 h 1 9 5 4 0|khoanh -
-Nguyễn Xuân Son:4 cua d ron c|43 36 188 v 0 11 7 4 1|dang c
-Quế Ngọc Hải:3 ngan d - -|43 35 187 h 1 10 6 5 1|khoanh -
-Đoàn Văn Hậu:2 mai d - -|41 32 189 h 1 9 6 4 0|like -
-Huỳnh Như:3 bob d - nc|42 32 183 v 1 9 6 3 0|tim c
-Lê Công Vinh:2 nhon d - -|42 32 187 h 1 9 5 4 1|chi -
-Nguyễn Hồng Sơn:3 re d - c|43 34 185 h 0 10 5 4 2|bong c
-Lionel Messi:1 re n ram -|42 34 186 v -1 9 4 5 1|chi -
-Cristiano Ronaldo:3 vuot d - -|42 34 190 v 1 8 5 5 1|dang o
-Neymar:3 mao n ron ck|41 32 187 v 0 9 6 4 1|vay w
-Kylian Mbappé:4 cua d - c|42 32 187 t 0 11 7 4 0|khoanh c
-Son Heung-min:1 mai d - c|43 33 185 h 1 9 5 5 0|anh c
-Erling Haaland:1 bui v - bx|42 35 192 h 0 9 6 3 0|dam o
-Mohamed Salah:3 bong d ram c|42 32 188 t 0 10 5 6 1|bong c
-Luka Modrić:1 dai s lun b|38 28 189 h -1 9 4 4 2|like -
-Harry Kane:1 re s lun x|41 35 192 h -1 8 4 4 1|dam o
-Jude Bellingham:4 xoan d - -|42 33 188 v 0 10 6 5 0|dang -
-Lamine Yamal:4 xoan d - c|41 30 186 t 0 10 6 5 0|like c
-Kevin De Bruyne:1 ngan c - hx|43 34 186 v -1 8 4 3 1|tim c
-Robert Lewandowski:1 re n - x|42 35 190 v 0 9 4 5 1|cham -
-Virgil van Dijk:4 bui d ram -|43 35 191 v 0 10 6 5 1|khoanh -
-Manuel Neuer:1 re v - x|43 36 190 h 0 9 4 3 1|gang -
-Thibaut Courtois:1 vuot n lun -|40 32 192 v -1 9 5 5 0|gang o
-Gianluigi Buffon:2 dai n de b|42 35 190 v 0 9 5 5 2|gang o
-Vinícius Júnior:5 xoan d - c|41 31 186 v 0 12 7 4 0|dam o
-Antoine Griezmann:1 vuot s lun x|40 30 187 v 0 8 5 4 1|vay c
-N'Golo Kanté:5 troc d - c|42 33 185 v 0 12 7 3 1|like c
-Luis Suárez:2 ngan d - c|42 35 187 v 0 9 5 5 1|chi c
-Sadio Mané:5 mao d - c|41 32 187 v 0 12 7 3 1|cham c
-Chanathip Songkrasin:3 mai d - c|43 33 184 h 1 10 6 4 0|bong c
-Mitoma Kaoru:1 mai n - -|40 30 188 h 1 8 5 4 0|like -
-Achraf Hakimi:3 xoan d ron -|41 32 188 v 0 9 6 5 0|khoanh -
-Alex Morgan:1 duoi s - bnx|40 29 187 t 0 7 6 3 0|like c
-Marta:3 duoi d - nc|41 31 188 v 0 9 6 4 1|chi o
-Pelé:5 tron d - c|43 34 186 v 0 12 7 4 1|dam c
-Diego Maradona:3 bong d - -|44 37 185 v 0 10 5 6 1|bong -
-Zinédine Zidane:2 hoi n - l|42 34 191 h 0 10 4 5 2|khoanh -
-David Beckham:1 nhon v lun xk|41 34 189 v 0 8 5 4 0|dang -
-Ronaldinho:4 loxo d de bc|41 33 191 v 0 12 7 4 1|vay c
-Ronaldo Nazário:4 chom d - c|44 36 186 v 0 11 7 4 0|mot c
-Johan Cruyff:1 dai s - -|39 29 190 v 0 9 4 4 1|bong -
-Franz Beckenbauer:1 song s - x|41 33 190 h 0 9 4 4 2|khoanh -
-Miroslav Klose:1 ngan n - x|41 33 191 h 0 9 4 4 1|chi c
-Andrés Iniesta:1 hoi n - -|41 32 187 v -1 9 4 4 1|dam -
-Iker Casillas:2 re d lun -|42 34 188 v 0 9 5 6 1|gang -
-Didier Drogba:5 loxo d de b|43 36 190 v 0 13 7 4 1|khoanh -
-Samuel Eto'o:5 cua d - -|42 33 187 v 0 12 7 4 1|dang o
-Zlatan Ibrahimović:2 bui d de -|42 35 194 h 0 12 5 6 2|dang -
-Roberto Baggio:2 duoi n de l|40 32 189 v 0 9 5 5 1|bong -
-Paolo Maldini:2 dai n - x|41 34 190 v 0 8 5 5 1|khoanh -
-Eusébio:4 tron d - c|43 34 187 v 0 12 7 4 1|dam o
-Tim Cahill:3 ngan d - -|43 36 188 v 0 10 6 6 1|quyen -
-Gareth Bale:1 bui n - -|40 32 190 v -1 9 5 4 1|tim -
-Park Ji-sung:2 ngan d - -|41 32 188 h 1 9 6 4 1|like -
-Keylor Navas:3 vuot d lun -|42 34 188 v 0 10 5 5 1|gang o
-James Rodríguez:2 vuot d - c|42 33 186 v 0 9 5 5 0|like c
-Guillermo Ochoa:2 bong n - b|41 32 189 v 0 9 5 5 1|gang -`.split('\n').map(l=>{const i=l.indexOf(':');return[l.slice(0,i),l.slice(i+1).split('|').map(x=>x.split(' '))]}));
+const P=Object.fromEntries(`Nguyễn Quang Hải:2 tia d - c|43 33 184 h 1 9 5 4 0|bong c|W2 J3 L-3 es.94 ns1.08 bd1
+Nguyễn Công Phượng:2 rom d - -|42 31 186 v 1 9 6 5 0|dam o|W-1 J0 L4 es1.03 ns1.08 mw.92 bd-1
+Đặng Văn Lâm:1 tia n - -|42 33 190 v 0 8 5 5 0|gang -|W1 J4 L3 es.95 nl1.06 ak#17914f
+Nguyễn Tiến Linh:2 tia d - -|42 32 188 h 1 9 5 4 0|khoanh -|W-1 J3 L5 ns1.1 mw.95 hh7
+Nguyễn Xuân Son:4 cua d ron c|43 36 188 v 0 11 7 4 1|dang c|W3 J4 L0 ns1.08 mw1.05
+Quế Ngọc Hải:3 tia d - -|43 35 187 h 1 10 6 5 1|khoanh -|W2 J5 L0 ns1.06 fA
+Đoàn Văn Hậu:2 mai d - -|41 32 189 h 1 9 6 4 0|like -|W-2 J-1 L5 es.95 ns1.02 ts1.1
+Huỳnh Như:3 bob d - nc|42 32 183 v 1 9 6 3 0|tim c|W1 J4 L-3 mw1.05 fAD
+Lê Công Vinh:2 nhon d - -|42 32 187 h 1 9 5 4 1|chi -|W0 J0 L2 es.95 ns1.04 mw1.03
+Nguyễn Hồng Sơn:3 rom d - c|43 34 185 h 0 10 5 4 2|bong c|W0 J2 L1 mw1.05
+Lionel Messi:1 re n ram -|42 34 186 v -1 9 4 5 1|chi -|W0 J0 L-3 es.98 ns1.02 nl1.05 mw.92 bd-1 fAS
+Cristiano Ronaldo:3 tia d - k|42 34 190 v 1 8 5 4 1|dang o|W-1 J4 L3 es.93 ns.94 mw1.04 bd2 hh-3 fA
+Neymar:3 tia n ron ck|41 32 187 v 0 9 6 4 1|vay w|W-2 J-2 L2 es1.02 mw1.08 hh4 fST
+Kylian Mbappé:4 cua d - c|42 32 187 t 0 11 7 4 0|khoanh c|W0 J-3 L-2 es1.05 ns1.1 mw1.16 ts1.05 fA
+Son Heung-min:1 son d - c|43 33 185 h 1 9 5 5 0|anh c|W2 J2 L-2 es.95 mw1.06 fTD
+Erling Haaland:1 bui v - bx|42 35 192 h 0 9 6 2 0|dam o|W1 J4 L3 es.9 ns1.05 mw1.02 bd3 fC
+Mohamed Salah:3 bong d ram c|42 32 188 t 0 10 5 6 1|bong c|W-2 J-1 L1 es1.04 nl1.05 mw1.06 fA
+Luka Modrić:1 dai s lun b|38 28 189 h -1 9 4 4 2|like -|W-3 J-4 L3 es.95 ns.95 nl1.16 mw.95 fA
+Harry Kane:1 re s lun x|41 35 192 h -1 8 4 4 1|dam o|W0 J4 L4 es.88 ns1 nl1.04 mw.98 bd1 fAC
+Jude Bellingham:4 xoan d - -|42 33 188 v 0 10 6 5 0|dang -|W-1 J1 L2 ns1.02 mw.95 hh4 fT
+Lamine Yamal:4 xoan d - c|41 30 186 t 0 10 6 5 0|like c|W-2 J-4 L0 es1.08 mw1.12 ts1.12 fF
+Kevin De Bruyne:1 re c - hx|43 34 186 v -1 8 4 2 1|tim c|W3 J5 L-3 es.96 ns1.02 mw1 fR
+Robert Lewandowski:1 tia n - x|42 35 190 v 0 9 4 5 1|cham -|W0 J4 L3 es.95 nl1.06 mw1.02 fAC
+Virgil van Dijk:4 bui d ram -|43 35 191 v 0 10 6 5 1|khoanh -|W1 J3 L3 ns1.05 fA
+Manuel Neuer:1 re v - x|43 36 190 h 0 9 4 3 1|gang -|W1 J5 L3 es.92 ns1.06 mw1.02 ak#2f8f63 fA
+Thibaut Courtois:1 vuot n lun -|40 32 192 v -1 9 5 5 0|gang o|W-3 J0 L6 es.95 nl1.1 ak#7a55c4
+Gianluigi Buffon:2 dai n lun b|42 35 190 v 0 9 5 5 2|gang o|W0 J5 L4 es.98 nl1.1 mw1.05 ak#d9a92b fC
+Vinícius Júnior:5 xoan d - c|41 31 186 v 0 12 7 4 0|dam o|W-1 J0 L1 ns1.08 mw1.16 hh3
+Antoine Griezmann:1 vuot s lun x|40 30 187 v 0 8 5 4 1|vay c|W-2 J-2 L2 es1.02 nl1.03 fS
+N'Golo Kanté:5 troc d - c|42 33 185 v 0 12 7 3 1|like c|W1 J0 L-3 ns1.08 mw1.16 es.98 fD
+Luis Suárez:2 tia d - c|42 35 187 v 0 9 5 5 1|chi c|W1 J3 L0 es.96 ns1.05 mw1.17
+Sadio Mané:5 mao d - c|41 32 187 v 0 12 7 3 1|cham c|W0 J1 L1 ns1.1 mw1.1
+Chanathip Songkrasin:3 mai d - c|43 33 184 h 1 10 6 4 0|bong c|W2 J2 L-4 ns1.06 mw1.05
+Mitoma Kaoru:1 son d - -|40 30 188 h 1 8 5 4 0|like -|W-2 J-2 L4 es.95 nl1.05 mw.92
+Achraf Hakimi:3 tia d ron -|41 32 188 v 0 9 6 5 0|khoanh -|W-1 J1 L2 nl1.05 hh5
+Alex Morgan:1 duoi s - bnx|40 29 187 t 0 7 6 3 0|like c|W-1 J1 L0 es1.06 mw1.08
+Marta:3 duoi d - nc|41 31 188 v 0 9 6 4 1|chi o|W0 J3 L2 nl1.05 mw1.06
+Pelé:5 tron d - c|43 34 186 v 0 12 7 4 1|dam c|W2 J2 L-2 ns1.08 mw1.12
+Diego Maradona:3 bong d - -|44 37 185 v 0 10 5 6 1|bong -|W3 J3 L-2 ns1.06 mw.98 bd2 fA
+Zinédine Zidane:2 hoi n - l|42 34 191 h 0 10 4 5 2|khoanh -|W0 J3 L5 es.95 nl1.12 bd1 fV
+David Beckham:1 moh v - xk|41 34 189 v 0 8 5 4 0|dang -|W-1 J4 L2 es.97 ns.94 mw.98 fALV
+Ronaldinho:4 lon d lun bc|41 33 191 v 0 12 7 4 1|vay c|W-1 J0 L5 es1.02 ns1.1 mw1.26 fT
+Ronaldo Nazário:4 chom d - c|44 36 186 v 0 11 7 4 0|mot c|W3 J5 L0 ns1.08 mw1.14
+Johan Cruyff:1 dai s - -|39 29 190 v 0 9 4 4 1|bong -|W-4 J-4 L4 nl1.12 mw.92 fV
+Franz Beckenbauer:1 song s - x|41 33 190 h 0 9 4 4 2|khoanh -|W-1 J2 L4 es.93 nl1.05 fVA
+Miroslav Klose:1 tia n - x|41 33 191 h 0 9 4 4 1|chi c|W-1 J2 L5 es.94 nl1.08 mw1.05
+Andrés Iniesta:1 hoi n - -|41 32 187 v -1 9 4 4 1|dam -|W1 J1 L0 es1 nl1.04 mw.95
+Iker Casillas:2 rom d lun -|42 34 188 v 0 9 5 6 1|gang -|W0 J4 L1 nl1.03 ak#e9812b fA
+Didier Drogba:5 loxo d de b|43 36 190 v 0 13 7 4 1|khoanh -|W2 J5 L3 ns1.12 fA
+Samuel Eto'o:5 cua d - -|42 33 187 v 0 12 7 4 1|dang o|W0 J1 L1 ns1.1 mw1.05
+Zlatan Ibrahimović:2 bui d de -|42 35 194 h 0 12 5 6 2|dang -|W0 J5 L7 es.9 ns1.12 nl1.2 mw1.02 bd2 fSA
+Roberto Baggio:2 duoi n de l|40 32 189 v 0 9 5 5 1|bong -|W-2 J1 L2 nl1.05 fV
+Paolo Maldini:2 dai n - x|41 34 190 v 0 8 5 6 1|khoanh -|W-1 J4 L3 es1.04 bd1 fV
+Eusébio:4 tron d - c|43 34 187 v 0 12 7 4 1|dam o|W1 J2 L0 ns1.08 mw1.06
+Tim Cahill:3 tia d - -|43 36 188 v 0 10 6 6 1|quyen -|W2 J4 L0 es.94 ns1.05 bd2 hh-3 fS
+Gareth Bale:1 bui n - -|40 32 190 v -1 9 5 4 1|tim -|W-2 J1 L4 es.96 nl1.08 ts1.18 mw.95 fTA
+Park Ji-sung:2 ngan d - -|41 32 188 h 1 9 6 3 1|like -|W0 J2 L2 es.9 ns1.05 mw.98
+Keylor Navas:3 tia d lun -|42 34 188 v 0 10 5 5 1|gang o|W0 J3 L1 nl1.05 ak#159fa0 fS
+James Rodríguez:2 tia d - c|42 33 186 v 0 9 5 5 0|like c|W0 J1 L-1 es1.02 mw1.05 hh5
+Guillermo Ochoa:2 bong n - b|41 32 189 v 0 9 5 5 1|gang -|W-2 J1 L3 nl1.06 ak#3a9fdc`.split('\n').map(l=>{const i=l.indexOf(':');return[l.slice(0,i),l.slice(i+1).split('|').map(x=>x.split(' '))]}));
 const f=v=>+v.toFixed(1),V='#17131a';let id=0;
-BHC.MAT=(ten,q,so_)=>{const [[a,t,m,rau,x],so,[dang,net]]=P[ten]||P['Miroslav Klose'],[w0,j0,c0]=so.map(Number),mt=so[3],xe=+so[4],mui=+so[5],moi=+so[6],may=+so[7],tu=+so[8],co=k=>x.includes(k),nu=co('n'),da=DA[a],dd=DD[a],ds=DS[a],ln=NE[a],[h1,h2,hs]=TOC[m],u='hh'+(++id);
- const W=51+(w0-41.5)*1.6,J=36+(j0-33)*1.7-(nu?3:0),L=184+(c0-187.5)*1.5,l=120-W,r=120+W,C=J*.45,hg={khoanh:1,gang:0,dang:-1,cham:1,vay:-1,like:-1,dam:-1,mot:1,bong:-1}[dang]||0,dx=hg*6;
- const [ao,vien,k='']=(q?BHC.AO[q]:'#a89fca #5d5490').split(' ');
+BHC.MAT=(ten,q,so_)=>{const [[a,t,m,rau,x],so,[dang,net],rieng]=P[ten]||P['Miroslav Klose'],[w0,j0,c0]=so.map(Number),mt=so[3],xe=+so[4],mui=+so[5],moi=+so[6],may=+so[7],tu=+so[8],co=k=>x.includes(k),nu=co('n'),da=DA[a],dd=DD[a],ds=DS[a],ln=NE[a],[h1,h2,hs]=TOC[m],u='hh'+(++id);
+ const rg={es:1,ns:1,nl:1,mw:1,ts:1,bd:0,hh:0,W:0,J:0,L:0,f:'',ak:''};rieng.forEach(z=>{const g=z.match(/^(ak|f|[a-z]{2}|[WJL])(.*)$/);if(g)rg[g[1]]=g[1]==='f'||g[1]==='ak'?g[2]:+g[2]});const cf=z=>rg.f.includes(z);
+ const W=51+(w0-41.5)*1.6+rg.W,J=36+(j0-33)*1.7-(nu?3:0)+rg.J,L=184+(c0-187.5)*1.5+rg.L,l=120-W,r=120+W,C=J*.45,hg={khoanh:1,gang:0,dang:-1,cham:1,vay:-1,like:-1,dam:-1,mot:1,bong:-1}[dang]||0,dx=hg*6;
+ let [ao,vien,k='']=(q?BHC.AO[q]:'#a89fca #5d5490').split(' ');if(q&&rg.ak){ao=rg.ak;vien='#1d1a22';k=''}
+ const tf=(h,x0,y0,sx,sy=sx,dy=0)=>sx===1&&sy===1&&!dy?h:`<g transform="translate(${f(x0)} ${f(y0+dy)}) scale(${sx} ${sy}) translate(${f(-x0)} ${f(-y0)})">${h}</g>`;
  const o=(d,fill,w=3.2,e='')=>`<path d="${d}" fill="${fill}" stroke="${V}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${e}/>`,ne=(d,c=V,w=2.6,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${e.includes('linecap')?'':' stroke-linecap="round"'}${e}/>`;
  // ---- tóc: sau, truoc, nét; ben = hai bên cạo mờ ----
  let sau='',truoc='',nt='',ben=0;const tr=(d,w)=>o(d,h1,w),nn=d=>ne(d,hs,2.600,' opacity=".6" transform="translate(-2.4 -1.8)"')+ne(d,h2,1.900);
@@ -81,6 +85,11 @@ BHC.MAT=(ten,q,so_)=>{const [[a,t,m,rau,x],so,[dang,net]]=P[ten]||P['Miroslav Kl
  case'tron':truoc=tr(cap(30,78));nt=nn(xoay([[l+18,64],[l+38,48],[118,58],[140,46],[r-18,62]]));break;
  case'vuot':ben=1;truoc=tr(`M${l+3} 88C${l-8} 62 ${l+4} 44 ${l+20} 42C${l+34} 22 112 20 126 28C142 18 ${r-8} 24 ${r-4} 40C${r+12} 52 ${r+6} 74 ${r-3} 88Q${r-10} 77 ${r-24} 75Q122 64 ${l+20} 79Q${l+8} 80 ${l+3} 88z`);nt=nn(`M${l+14} 70Q${l+18} 50 104 40M${l+36} 68Q108 48 132 40M126 66Q138 48 ${r-10} 46M${r-24} 70Q${r-12} 62 ${r-4} 62`);break;
  case'nhon':ben=1;truoc=tr(`M${l+3} 88C${l-4} 72 ${l+2} 62 ${l+4} 56L${l-4} 42L${l+16} 44L${l+16} 22L${l+36} 36L112 12L${l+66} 33L146 16L148 36L${r+1} 26L${r-5} 48L${r+8} 52C${r+6} 68 ${r+4} 78 ${r-3} 88Q${r-10} 78 ${r-20} 76Q120 66 ${l+20} 77Q${l+8} 80 ${l+3} 88z`);nt=nn(`M${l+20} 66L${l+18} 48M104 62L108 38M128 62L136 40M${r-20} 66L${r-12} 48`);break;
+ case'tia':{ben=1;const H=rg.hh;truoc=tr(`M${l+4} 88C${l-3} 72 ${l} ${60-H*.5} ${l+10} ${52-H*.6}L${l+13} ${43-H}L${l+22} ${46-H}L${l+28} ${36-H}L${l+38} ${41-H}L${l+47} ${31-H}L${l+57} ${38-H}L${l+69} ${29-H}L${l+76} ${38-H}L${r-15} ${32-H}L${r-12} ${43-H}L${r-3} ${43-H*.7}C${r+7} 58 ${r+4} 74 ${r-4} 88L${r-11} 78Q${r-22} 73 ${r-34} 73Q120 68 ${l+30} 74Q${l+16} 74 ${l+11} 80z`);nt=nn(`M${l+14} 70Q${l+16} 58 ${l+26} 50M${l+30} 68Q${l+34} 54 ${l+46} 45M${l+50} 66Q${l+54} 52 ${l+66} 43M${l+70} 67Q${l+74} 56 ${l+82} 48M${r-14} 72Q${r-12} 62 ${r-6} 56`);break}
+ case'rom':truoc=tr(`M${l-3} 112C${l-11} 92 ${l-9} 74 ${l-2} 62L${l-4} 50L${l+9} 48L${l+12} 34L${l+27} 37L${l+38} 24L${l+51} 32L${l+66} 22L${l+74} 32L${r-14} 26L${r-9} 39L${r+3} 42L${r} 54C${r+11} 72 ${r+9} 94 ${r+3} 112L${r-7} 104Q${r-6} 92 ${r-12} 84L${r-20} 90L${r-27} 76L${r-40} 86L${r-48} 72L${l+42} 84L${l+34} 72L${l+22} 88L${l+14} 80Q${l+6} 92 ${l+7} 104z`);nt=nn(`M${l+8} 70Q${l+12} 58 ${l+24} 50M${l+30} 62Q${l+36} 48 ${l+50} 42M${l+52} 62Q${l+60} 48 ${l+74} 42M${l+76} 66Q${r-22} 52 ${r-10} 52M${r-12} 74Q${r-4} 70 ${r-2} 64`);break;
+ case'son':truoc=tr(`M${l-4} 118C${l-15} 62 ${l+4} 33 120 33C${r-4} 33 ${r+15} 62 ${r+4} 118L${r-5} 100Q${r-8} 94 ${r-12} 92Q${r-26} 88 ${r-38} 64L${r-42} 82Q${r-54} 78 ${l+42} 62Q${l+40} 80 ${l+18} 96L${l+18} 86Q${l+6} 96 ${l+5} 104z`);nt=nn(`M${l+42} 62Q${l+44} 48 118 42M${l+36} 66Q${l+22} 70 ${l+10} 86M${l+30} 56Q${l+14} 62 ${l+4} 80M${r-38} 64Q${r-36} 50 126 42M${r-28} 62Q${r-12} 72 ${r-6} 88M${l+56} 66L${l+58} 52`);break;
+ case'moh':ben=1;truoc=tr(`M${l+18} 82L${l+13} 66L${l+20} 62L${l+16} 44L${l+30} 48L${l+30} 26L${l+42} 38L${l+50} 14L${l+60} 34L${l+74} 16L${l+76} 38L${r-14} 28L${r-18} 50L${r-10} 50L${r-17} 66L${r-12} 82Q120 66 ${l+18} 82z`);nt=nn(`M${l+30} 70L${l+34} 48M${l+44} 66L${l+50} 36M${l+58} 66L${l+68} 38M${r-26} 70L${r-22} 48`);break;
+ case'lon':sau=tr(`M${l-2} 60C${l-20} 66 ${l-18} 82 ${l-14} 88C${l-28} 98 ${l-24} 114 ${l-16} 118C${l-30} 130 ${l-24} 146 ${l-15} 148C${l-26} 162 ${l-16} 178 ${l-4} 174C${l+4} 186 ${l+18} 178 ${l+18} 168L${r-18} 168C${r-18} 178 ${r-4} 186 ${r+4} 174C${r+16} 178 ${r+26} 162 ${r+15} 148C${r+24} 146 ${r+30} 130 ${r+16} 118C${r+24} 114 ${r+28} 98 ${r+14} 88C${r+18} 82 ${r+20} 66 ${r+2} 60z`)+nn(`M${l-8} 96q8 10 0 20t0 22t4 22M${r+8} 96q-8 10 0 20t0 22t-4 22M${l} 128q5 12 0 24t6 16M${r} 128q-5 12 0 24t-6 16`);truoc=tr(cap(35,75));nt=nn(`M${l+14} 72Q${l+24} 52 112 42M106 66Q112 54 116 42M134 66Q130 54 126 42M${r-14} 72Q${r-24} 52 132 42M${l+2} 88Q${l+2} 74 ${l+10} 62`);break;
  case'mao':ben=1;truoc=tr(`M82 82C68 52 82 22 116 24C150 18 170 48 158 82Q120 66 82 82z`);nt=+a>3?nn(xoay([[100,58],[118,42],[138,56],[120,64,4]])):nn('M92 68Q92 46 108 34M110 66Q110 46 126 34M130 68Q134 50 144 40');break;
  case're':truoc=tr(`M${l-3} 114C${l-12} 62 ${l+8} 38 108 38C${r-6} 26 ${r+14} 62 ${r+3} 114L${r-7} 106Q${r-5} 88 ${r-14} 80Q132 82 94 60Q88 76 ${l+13} 84Q${l+5} 92 ${l+7} 106z`);nt=nn(`M94 60Q100 48 112 44M108 66Q126 50 146 50M128 74Q146 62 ${r-8} 66M${l+6} 82Q${l+14} 66 ${l+28} 60`);break;
  case'mai':truoc=tr(`M${l-6} 120C${l-18} 58 ${l+4} 32 120 32C${r-4} 32 ${r+18} 58 ${r+6} 120L${r-5} 100L${r-16} 104L${r-22} 90L${r-36} 102L${r-46} 88L112 101L${l+34} 88L${l+24} 102L${l+15} 91L${l+5} 102z`);nt=nn(`M118 40Q94 52 ${l+24} 78M124 42Q120 60 114 78M130 42Q150 56 ${r-24} 78M${l+2} 88Q${l+2} 68 ${l+14} 56`);break;
@@ -95,6 +104,7 @@ BHC.MAT=(ten,q,so_)=>{const [[a,t,m,rau,x],so,[dang,net]]=P[ten]||P['Miroslav Kl
  case'bui':sau=o('M99 34C94 8 146 8 141 34C146 50 94 50 99 34z',h1)+nn('M108 34Q112 20 126 20M116 38Q128 36 132 26');truoc=tr(cap(38,76));nt=nn(`M${l+12} 72Q${l+22} 52 112 44M106 66Q112 54 118 44M134 66Q128 54 124 44M${r-12} 72Q${r-22} 52 130 44`);break;
  case'duoi':sau=tr(`M${r-16} 46C${r+36} 40 ${r+36} 110 ${r+28} 142C${r+26} 168 ${r+14} 184 ${r-4} 192C${r+8} 160 ${r+4} 110 ${r-10} 82z`)+nn(`M${r+4} 66Q${r+22} 96 ${r+14} 150`);truoc=tr(cap(36,77));nt=nn(`M${l+12} 74Q${l+26} 52 ${r-16} 52M108 68Q124 58 ${r-12} 60M136 70Q148 66 ${r-8} 70`);break;
  case'loxo':sau=Array.from({length:8},(_,i)=>{const s=i%2?-1:1,X=f(120+s*(W-2+(i>>1)*6)),d=`M${X-s*6} 66q${s*8} 26 ${s*3} 50t${s*2} ${48+(i*7)%16}`;return ne(d,V,15.5)+ne(d,h1,10)+ne(d,h2,8,' stroke-dasharray="1.8 9" stroke-linecap="butt"')}).join('');truoc=tr(cap(36,76));nt=nn(`M${l+14} 72Q${l+24} 52 112 44M106 66Q112 54 116 44M134 66Q130 54 126 44M${r-14} 72Q${r-24} 52 132 44`)}
+ if(cf('F'))nt+=ne(xoay([[l+16,62],[l+32,50],[110,60],[122,46],[140,58],[r-18,60],[l+46,54],[128,68]]),'#e6b951',3);
  // ---- mặt ----
  const cx=120+hg*4,jl=120-J+hg*2,jr=120+J+hg*2,
   ben_=(s,E0)=>{const X=120+s*W,j=s<0?jl:jr;return s===hg?[`${f(X-s*3.5)} 113`,`${X} 122`,`${X-s*1} 133`,`C${f(X-s*2)} 146 ${f(j+s*4)} 152 ${j} 163`]:[0,0,0,`C${X+s*1} 130 ${f(j+s*6)} 146 ${j} 163`]};
@@ -122,23 +132,27 @@ BHC.MAT=(ten,q,so_)=>{const [[a,t,m,rau,x],so,[dang,net]]=P[ten]||P['Miroslav Kl
  let sg=0;const gr=[...ten].reduce((q1,c)=>q1+c.charCodeAt(0),0),rn=()=>{sg++;const v=Math.sin(gr+sg*12.9898)*43758.5453;return v-Math.floor(v)},soi=(n,c,w,op,dai)=>`<g clip-path="url(#${u}r)" opacity="${op}">${ne(Array.from({length:n},()=>{const Y=114+rn()*(L-108),X1=l+rn()*(r-l);return`M${f(X1)} ${f(Y)}q${f((X1-cx)*-.02)} ${f(dai*.5)} ${f((X1-cx)*-.05)} ${dai}`}).join(''),c,w)}</g>`;
  const R=rau==='-'?'':`<clipPath id="${u}r"><path d="${vr}"/></clipPath>`+(rau==='ram'?o(vr,h1,2.200)+soi(70,hs,1.300,.5,6)+soi(50,h2,1.400,.7,6):rau==='ron'?`<path d="${vr}" fill="${h1}" opacity=".5"/>`+soi(150,h1,1.300,.8,3.500):rau==='lun'?`<path d="${vr}" fill="${h1}" opacity=".14"/>`+soi(130,h1,1.100,.5,1.500):o(`M${X-19} 153Q${X-9} 144 ${X} 147.500Q${X+9} 144 ${X+19} 153Q${X} 150 ${X-19} 153z`,h1,1.400)+o(`M${cx-9} ${L-13}Q${cx} ${L-17} ${cx+9} ${L-13}Q${cx+10} ${L+3} ${cx} ${L+6}Q${cx-10} ${L+3} ${cx-9} ${L-13}z`,h1,1.600)+ne(`M${cx-4} ${L-10}v9M${cx} ${L-12}v12M${cx+4} ${L-10}v9`,hs,1.200,' opacity=".5"'));
  const td=[...truoc.matchAll(/ d="([^"]+)"/g)].map(z=>z[1]).join(''),bongtoc=td?`<path d="${td}" fill="${dd}" opacity=".9" transform="translate(3 7)"/>`:'';
- const khoi=`<g clip-path="url(#${u}m)"><path d="M${r-9} 80Q${r-13} 118 ${r-17} 136Q${f(jr-9)} 152 ${f(jr-12)} 166Q${f(cx+C-4)} ${L-7} ${cx-4} ${L}L${cx} ${L+12}H${r+12}V70z" fill="${dd}" opacity=".75"/><path d="M${l+5} 92Q${l+20} 74 ${X-4} 82Q${X-14} 92 ${l+10} 104z" fill="${ds}" opacity=".45"/><path d="M${l+7} 127Q${l+18} 121 ${l+27} 128Q${l+20} 139 ${l+9} 136z" fill="${ds}" opacity=".7"/><ellipse cx="${cx-3}" cy="${L-10}" rx="9" ry="4.500" fill="${ds}" opacity=".6"/>${+a<4?`<ellipse cx="${l+18}" cy="138" rx="14" ry="10" fill="url(#${u}h)" opacity="${nu?.6:.38}"/><ellipse cx="${r-18}" cy="138" rx="14" ry="10" fill="url(#${u}h)" opacity="${nu?.55:.34}"/>`:''}${tu>0||J<36?`<path d="M${l} 134Q${l+13} 142 ${jl+7} 158Q${jl} 156 ${l} 150z" fill="${dd}" opacity=".6"/>`:''}${bongtoc}</g>`;
+ const khoi=`<g clip-path="url(#${u}m)"><path d="M${r-9} 80Q${r-13} 118 ${r-17} 136Q${f(jr-9)} 152 ${f(jr-12)} 166Q${f(cx+C-4)} ${L-7} ${cx-4} ${L}L${cx} ${L+12}H${r+12}V70z" fill="${dd}" opacity=".75"/><path d="M${l+5} 92Q${l+20} 74 ${X-4} 82Q${X-14} 92 ${l+10} 104z" fill="${ds}" opacity=".45"/><path d="M${l+7} 127Q${l+18} 121 ${l+27} 128Q${l+20} 139 ${l+9} 136z" fill="${ds}" opacity=".7"/><ellipse cx="${cx-3}" cy="${L-10}" rx="9" ry="4.500" fill="${ds}" opacity=".6"/>${+a<4?`<ellipse cx="${l+18}" cy="138" rx="14" ry="10" fill="url(#${u}h)" opacity="${nu||cf('R')?.65:.24}"/><ellipse cx="${r-18}" cy="138" rx="14" ry="10" fill="url(#${u}h)" opacity="${nu||cf('R')?.6:.2}"/>`:''}${tu>0||J<36?`<path d="M${l} 134Q${l+13} 142 ${jl+7} 158Q${jl} 156 ${l} 150z" fill="${dd}" opacity=".6"/>`:''}${bongtoc}</g>`;
  const bt=td?`<clipPath id="${u}k"><path d="${td}"/></clipPath><g clip-path="url(#${u}k)"><path d="M${r-6} 20Q${r-16} 60 ${r-6} 125H${r+44}V20z" fill="#000" opacity=".2"/><path d="M${l+2} 74Q${l+8} 44 112 38" fill="none" stroke="${hs}" stroke-width="7" stroke-linecap="round" opacity=".28"/></g>`:'';
- const dau=`<g transform="translate(120 144) scale(.78) rotate(${hg*3}) translate(-120 -186)">${sau}${hg<1?tai(1):''}${hg>-1?tai(-1):''}${o(mat,da,3.600)}${ben?`<path d="${bv}" fill="${h1}" opacity=".5" clip-path="url(#${u}m)"/>`:''}${khoi}${R}${co('h')?ne(`M${X-28} 128h.1M${X-22} 133h.1M${X-30} 136h.1M${X-17} 129h.1M${X+28} 128h.1M${X+22} 133h.1M${X+30} 136h.1M${X+17} 129h.1`,'#c06f36',2.600):''}${E(-1)}${E(1)}${B(-1)}${B(1)}${nm}${mie}${tu>1?ne(`M${X-15} 84Q${X} 80 ${X+15} 84M${X-11} 90Q${X} 87 ${X+11} 90`,ln,1.300,' opacity=".55"'):''}${ne(mat,V,3.600)}${rau==='ram'?ne(`M${l-1} 118Q${l+1} 146 ${jl-1} 163Q${f(jl+5)} ${L-6} ${f(cx-C)} ${L+1}Q${cx} ${L+7} ${f(cx+C)} ${L+1}Q${f(jr-5)} ${L-6} ${jr+1} 163Q${r-1} 146 ${r+1} 118`,V,3.600):''}${truoc}${bt}${nt}${co('b')?ne(`M${l-1} 88Q120 58 ${r+1} 88`,V,12,' stroke-linecap="butt"')+ne(`M${l} 88Q120 58 ${r} 88`,nu?'#f573ab':'#fff',7.500,' stroke-linecap="butt"')+ne(`M${r-26} 77Q${r-10} 81 ${r} 88`,'#000',7.500,' stroke-linecap="butt" opacity=".14"'):''}${hg>0?tai(1,1):hg<0?tai(-1,1):''}</g>`;
+ const dau=`<g transform="translate(120 144) scale(.78) rotate(${hg*3}) translate(-120 -186)">${sau}${hg<1?tf(tai(1),r,112,rg.ts):''}${hg>-1?tf(tai(-1),l,112,rg.ts):''}${o(mat,da,3.600)}${ben?`<path d="${bv}" fill="${h1}" opacity=".5" clip-path="url(#${u}m)"/>`:''}${khoi}${R}${co('h')?ne(`M${X-28} 128h.1M${X-22} 133h.1M${X-30} 136h.1M${X-17} 129h.1M${X+28} 128h.1M${X+22} 133h.1M${X+30} 136h.1M${X+17} 129h.1`,'#c06f36',2.600):''}${[-1,1].map(z=>{const q3=120+dx+z*(hg?z===hg?18.5:22:21.5);return tf(E(z),q3,113,rg.es*1.1)}).join('')}${tf(B(-1)+B(1),120,97,1,1,rg.bd)}${tf(nm,nx,110,rg.ns,rg.nl)}${cf('D')?ne(`M${X-29} 150q-4 5 0 10M${X+29} 150q4 5 0 10`,ln,2.200,' opacity=".75"'):''}${tf(mie,X,my,rg.mw,1,(rg.nl-1)*26)}${cf('C')?ne(`M${cx} ${L-11}q-1.500 4 0 8`,ln,1.800,' opacity=".7"'):''}${tu>1?ne(`M${X-15} 84Q${X} 80 ${X+15} 84M${X-11} 90Q${X} 87 ${X+11} 90`,ln,1.300,' opacity=".55"'):''}${ne(mat,V,3.600)}${rau==='ram'?ne(`M${l-1} 118Q${l+1} 146 ${jl-1} 163Q${f(jl+5)} ${L-6} ${f(cx-C)} ${L+1}Q${cx} ${L+7} ${f(cx+C)} ${L+1}Q${f(jr-5)} ${L-6} ${jr+1} 163Q${r-1} 146 ${r+1} 118`,V,3.600):''}${truoc}${bt}${nt}${co('b')?ne(`M${l-1} 88Q120 58 ${r+1} 88`,V,12,' stroke-linecap="butt"')+ne(`M${l} 88Q120 58 ${r} 88`,nu?'#f573ab':'#fff',7.500,' stroke-linecap="butt"')+ne(`M${r-26} 77Q${r-10} 81 ${r} 88`,'#000',7.500,' stroke-linecap="butt" opacity=".14"'):''}${hg>0?tf(tai(1,1),r,112,rg.ts):hg<0?tf(tai(-1,1),l,112,rg.ts):''}</g>`;
  // ---- thân và tay ----
  const than='M98 150Q82 157 66 164Q60 170 64 184Q70 204 69 232L171 232Q170 204 176 184Q180 170 174 164Q158 157 142 150z',hoa=k[0]==='s'?[60,84,108,132,156].map(z=>`<path d="M${z+6} 140h12v96h-12z"/>`).join(''):k[0]==='o'?Array.from({length:56},(_,i)=>(i%8+(i/8|0))%2?'':`<path d="M${60+i%8*15} ${142+(i/8|0)*15}h15v15h-15z"/>`).join(''):'';
  const gg=dang==='gang'?'#ffe14d':da;
  // đoạn tay thuôn: hai vòng tròn nối nhau
  const doan=([x1,y1],[x2,y2],r1,r2,c)=>{const n=Math.hypot(x2-x1,y2-y1),px=-(y2-y1)/n,py=(x2-x1)/n;return`<path d="M${f(x1+px*r1)} ${f(y1+py*r1)}L${f(x2+px*r2)} ${f(y2+py*r2)}A${r2} ${r2} 0 0 0 ${f(x2-px*r2)} ${f(y2-py*r2)}L${f(x1-px*r1)} ${f(y1-py*r1)}A${r1} ${r1} 0 0 0 ${f(x1+px*r1)} ${f(y1+py*r1)}z" fill="${c}"/>`};
+ const trangtri=([x1,y1],[x2,y2],s)=>{const d=Math.hypot(x2-x1,y2-y1),a1=(x2-x1)/d,b1=(y2-y1)/d,p=(v,h)=>`${f(x1+a1*v*d-b1*h)} ${f(y1+b1*v*d+a1*h)}`;let z='';
+  if(cf('S')&&!cf('L')&&(ten!=='Lionel Messi'||s<0))z+=ne(`M${p(.1,-5)}Q${p(.2,3)} ${p(.32,-5)}M${p(.12,4)}L${p(.24,6)}M${p(.34,5)}Q${p(.42,-3)} ${p(.5,5)}M${p(.44,-6)}L${p(.56,-3)}M${p(.6,-5)}Q${p(.62,4)} ${p(.7,4)}M${p(.7,-5)}L${p(.74,0)}`,'#22303c',2.200,' opacity=".62"')+`<circle cx="${p(.26,0).split(' ')[0]}" cy="${p(.26,0).split(' ')[1]}" r="2.300" fill="#22303c" opacity=".6"/>`;
+  if(cf('L'))z+=ne(`M${p(.74,-9.500)}L${p(.74,9.500)}`,vien,4.500,' stroke-linecap="butt"');
+  if(cf('T')&&s<0)z+=ne(`M${p(.72,-9)}L${p(.72,9)}`,V,11,' stroke-linecap="butt"')+ne(`M${p(.72,-8.500)}L${p(.72,8.500)}`,'#fff',7,' stroke-linecap="butt"');return z};
  const tay=(p,ban,g=0)=>{const [A,Z,K]=p,[ax,ay]=A,[bx,by]=Z,[cx1,cy1]=K,s=ax<120?-1:1,mx=ax+(bx-ax)*.66,my1=ay+(by-ay)*.66,n=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/n,uy=(by-ay)/n,ks=k?k.slice(1):0,m1=Math.hypot(cx1-bx,cy1-by),qx=-(cy1-by)/m1,qy=(cx1-bx)/m1,sg1=qx+qy*.6>0?1:-1;
   // n1: pháp tuyến phía ngoài thân
   let ox=-uy,oy=ux;if(ox*s-oy*.4<0){ox=-ox;oy=-oy}const R1=15.5,R2=14.5,sw=(ox*(-uy)-oy*(-ux))>0?1:0,q1=(v,h,R)=>`${f(ax+ux*v+ox*h*R)} ${f(ay+uy*v+oy*h*R)}`,mm=(h,R,t0=0)=>`${f(mx+ux*t0+ox*h*R)} ${f(my1+uy*t0+oy*h*R)}`;
   const tay1=`M${mm(1,R2)}L${q1(0,1,R1)}A${R1} ${R1} 0 0 ${sw} ${f(ax-ux*R1)} ${f(ay-uy*R1)}A${R1} ${R1} 0 0 ${sw} ${q1(0,-1,R1)}L${mm(-1,R2)}z`;
-  return doan(A,Z,14,13,V)+doan(Z,K,13,10.500,V)+doan(A,Z,11,10,da)+doan(Z,K,10,7.500,da)+`<path d="M${f(bx+qx*sg1*2.5)} ${f(by+qy*sg1*2.5)}L${f(cx1+qx*sg1*1.5)} ${f(cy1+qy*sg1*1.5)}L${f(cx1+qx*sg1*7.5)} ${f(cy1+qy*sg1*7.5)}L${f(bx+qx*sg1*10)} ${f(by+qy*sg1*10)}Q${f(bx+qx*sg1*7-(cx1-bx)/m1*7)} ${f(by+qy*sg1*7-(cy1-by)/m1*7)} ${f(bx+qx*sg1*2.5)} ${f(by+qy*sg1*2.5)}z" fill="${dd}" opacity=".8"/>`+`<path d="${tay1}" fill="${ao}"/>`+(ks?ne(`M${ax} ${ay}L${f(mx)} ${f(my1)}`,ks,8,' stroke-linecap="butt"'):'')+`<path d="M${f(ax+ux*7-ox*12)} ${f(ay+uy*7-oy*12)}L${mm(-1,R2)}L${mm(-.2,R2)}z" fill="#000" opacity=".14"/>`+ne(`M${mm(.96,R2,-3)}L${mm(-.96,R2,-3)}`,vien,4.500,' stroke-linecap="butt"')+ne(`M${f(ax+(ox*.8-ux*.6)*R1)} ${f(ay+(oy*.8-uy*.6)*R1)}A${R1} ${R1} 0 0 ${1-sw} ${q1(0,1,R1)}L${mm(1,R2)}L${mm(-1,R2)}L${q1(n*.3,-1,R1)}`,V,3.200)+(ban?`<g transform="translate(${cx1} ${cy1}) rotate(${g})">${ban}</g>`:'')};
+  return doan(A,Z,14,13,V)+doan(Z,K,13,10.500,V)+doan(A,Z,11,10,cf('L')?ao:da)+doan(Z,K,10,7.500,cf('L')?ao:da)+`<path d="M${f(bx+qx*sg1*2.5)} ${f(by+qy*sg1*2.5)}L${f(cx1+qx*sg1*1.5)} ${f(cy1+qy*sg1*1.5)}L${f(cx1+qx*sg1*7.5)} ${f(cy1+qy*sg1*7.5)}L${f(bx+qx*sg1*10)} ${f(by+qy*sg1*10)}Q${f(bx+qx*sg1*7-(cx1-bx)/m1*7)} ${f(by+qy*sg1*7-(cy1-by)/m1*7)} ${f(bx+qx*sg1*2.5)} ${f(by+qy*sg1*2.5)}z" fill="${cf('L')?'#000':dd}" opacity="${cf('L')?.16:.8}"/>`+trangtri(Z,K,s)+`<path d="${tay1}" fill="${ao}"/>`+(ks?ne(`M${ax} ${ay}L${f(mx)} ${f(my1)}`,ks,8,' stroke-linecap="butt"'):'')+`<path d="M${f(ax+ux*7-ox*12)} ${f(ay+uy*7-oy*12)}L${mm(-1,R2)}L${mm(-.2,R2)}z" fill="#000" opacity=".14"/>`+(cf('A')&&s>0&&q?ne(`M${f(ax+ux*n*.36+ox*15)} ${f(ay+uy*n*.36+oy*15)}L${f(ax+ux*n*.36-ox*15)} ${f(ay+uy*n*.36-oy*15)}`,V,12,' stroke-linecap="butt"')+ne(`M${f(ax+ux*n*.36+ox*15)} ${f(ay+uy*n*.36+oy*15)}L${f(ax+ux*n*.36-ox*15)} ${f(ay+uy*n*.36-oy*15)}`,ao==='#ffdd1f'||ao==='#ffcc29'?'#2b5fd0':'#ffd21f',7.500,' stroke-linecap="butt"'):'')+ne(`M${mm(.96,R2,-3)}L${mm(-.96,R2,-3)}`,vien,4.500,' stroke-linecap="butt"')+ne(`M${f(ax+(ox*.8-ux*.6)*R1)} ${f(ay+(oy*.8-uy*.6)*R1)}A${R1} ${R1} 0 0 ${1-sw} ${q1(0,1,R1)}L${mm(1,R2)}L${mm(-1,R2)}L${q1(n*.3,-1,R1)}`,V,3.200)+(ban?`<g transform="translate(${cx1} ${cy1}) rotate(${g})">${ban}</g>`:'')};
  const ngon=(l0,c=da,w=7.5)=>l0.map(d=>ne(d,V,w+5.500)).join('')+l0.map(d=>ne(d,c,w)).join(''),
   nam=o('M-12-9Q-12-14-6-14L7-14Q13-14 13-8L13 6Q13 13 5 13L-6 13Q-12 13-12 6z',da)+`<path d="M-10.500 5Q0 9 11.500 3L11.500 6Q11 11.500 5 11.500L-6 11.500Q-10.500 11.500-10.500 5z" fill="${dd}"/>`+ne('M-5-13v10M1.500-13v10M7.500-12.500v9.500M-12-2Q-4 5 6-1',V,1.900),
   xoe=ngon(['M-6-4L-15-15','M-3-6L-6-22','M3-6L4-23','M7-3L14-18','M8 4L18 0'])+`<circle r="10.500" fill="${da}"/>`+`<path d="M-9 4Q0 10 9 4Q6 10.500 0 10.500Q-6 10.500-9 4z" fill="${dd}"/>`+ne('M-6 5Q0 0 5-4M-5-2Q0-4 4-7',ln,1.500),
-  gt=`<g transform="scale(1.250)">${ngon(['M-6-4L-13-16','M-2-6L-4-21','M4-6L6-21','M8 4L17-2'],gg,8.5)}${o('M-10-5Q-12 12-8 14L9 14Q12 8 10-3',gg,2.8)}${ne('M-8 10h17',vien,4)}<path d="M-8-6Q0-11 9-5L9 6L-8 6z" fill="${gg}"/></g>`,
+  gt=`<g transform="scale(1.250)">${ngon(['M-6-4L-13-16','M-2-6L-4-21','M4-6L6-21','M8 4L17-2'],gg,8.5)}${o('M-10-5Q-12 12-8 14L9 14Q12 8 10-3',gg,2.8)}${ne('M-8 10h17',vien,4)}<path d="M-8-6Q0-11 9-5L9 6L-8 6z" fill="${gg}"/><path d="M-6-3Q0-7 7-2L7 5L-6 5z" fill="#fff7c4"/>${ne("M-6-7L-6-1M0-8V-2M6-7L6-1",V,1.300)}</g>`,
   tro=ngon(['M-4-8L-4-27'])+nam,cai=ngon(['M-6-8Q-10-16-7-25'],da,11)+o('M-12-8Q-12-13-7-13L8-13Q14-13 14-7L14 7Q14 13 8 13L-6 13Q-12 13-12 7z',da)+ne('M14-5H1M14 1H0M14 7H1M-6-11Q0-9 0-3',V,2),shaka=ngon(['M-9-6L-20-17','M9-6L17-20'])+nam;
  const ball=(X,Y,R=19)=>`<g transform="translate(${X} ${Y})"><circle r="${R}" fill="#fff" stroke="${V}" stroke-width="3"/><path d="M0-7L7-2L4 6L-4 6L-7-2z" fill="${V}"/>${ne('M0-7V-17M7-2L16-6M4 6L10 15M-4 6L-10 15M-7-2L-16-6',V,2)}</g>`;
  const T0=[77,172],P0=[163,172];let truocT='',sauT='';
@@ -156,6 +170,6 @@ BHC.MAT=(ten,q,so_)=>{const [[a,t,m,rau,x],so,[dang,net]]=P[ten]||P['Miroslav Kl
  case'tim':truocT=tay([T0,[44,206],[88,206]])+tay([P0,[196,206],[152,206]])+ne('M120 214C92 198 96 172 109 172C117 172 120 180 120 184C120 180 123 172 131 172C144 172 148 198 120 214z',V,15.5)+ne('M120 214C92 198 96 172 109 172C117 172 120 180 120 184C120 180 123 172 131 172C144 172 148 198 120 214z',da,10)+'<path d="M120 206C103 194 104 180 110 180C116 180 119 188 120 192C121 188 124 180 130 180C136 180 137 194 120 206z" fill="#f0485a"/>'+ne("M97 185l8 1M98 193l9-1M104 201l7-4M143 185l-8 1M142 193l-9-1M136 201l-7-4",ln,1.600);break;
  case'anh':truocT=tay([T0,[44,204],[88,178]])+tay([P0,[196,204],[152,190]])+ngon(['M94 196V170H124','M146 170V198H116'],da,8);break;
  default:sauT=tay([T0,[42,190],[36,144]],nam,-8);truocT=tay([P0,[204,192],[196,218]])+ball(166,203,21)+ngon(['M194 212L180 208','M195 218L178 217','M192 224L179 225'],da,7)+`<circle cx="196" cy="217" r="8.500" fill="${da}"/>`}
- return`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240"><defs><linearGradient id="${u}n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d4ee"/><stop offset=".45" stop-color="#9dbfe0"/><stop offset="1" stop-color="#8fb3d8"/></linearGradient><filter id="${u}b" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="-5" dy="6" stdDeviation="4" flood-color="#33527a" flood-opacity=".45"/></filter><radialGradient id="${u}h"><stop offset="0" stop-color="#e2553f"/><stop offset="1" stop-color="#e2553f" stop-opacity="0"/></radialGradient><clipPath id="${u}m"><path d="${mat}"/></clipPath><clipPath id="${u}t"><path d="${than}"/></clipPath></defs><rect width="240" height="240" fill="url(#${u}n)"/><path d="M-10 90L110-10H170L-10 160z" fill="#fff" opacity=".14"/><g filter="url(#${u}b)">${sauT}${o(than,ao,3.6)}<g clip-path="url(#${u}t)"><g fill="${k.slice(1)}">${hoa}</g><path d="M146 146Q166 176 152 200Q146 220 154 240H190V146z" fill="#000" opacity=".14"/><path d="M96 152Q120 184 144 152L150 156Q122 196 90 156z" fill="#000" opacity=".12"/><path d="M70 188Q84 196 92 212Q80 204 70 202zM170 186Q152 194 144 208Q158 202 170 200zM76 232Q96 218 118 226Q96 224 84 236z" fill="#000" opacity=".13"/><path d="M82 172Q78 186 82 200" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3"/>${so_&&q?`<text x="120" y="${['cham','khoanh','tim','anh','quyen'].includes(dang)?-99:212}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="30" fill="${vien}" stroke="${ao}" stroke-width="5" paint-order="stroke">${so_}</text>`:''}</g>${ne(than,V,3.6)}${o(`M${f(120-Math.min(20,J*.5))} 122L98 152Q120 172 142 152L${f(120+Math.min(20,J*.5))} 122z`,da,3)}<path d="M${f(121-Math.min(20,J*.5))} 136Q120 156 ${f(119+Math.min(20,J*.5))} 134L140 151Q130 160 120 161Q108 158 100 150z" fill="${dd}"/>${ne('M96 150Q120 178 144 150',V,11.500)}${ne('M96 150Q120 178 144 150',vien,6)}${['cham','khoanh','tim','anh','quyen'].includes(dang)?truocT+dau:dau+truocT}</g></svg>`};
+ return`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240"><defs><linearGradient id="${u}n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d4ee"/><stop offset=".45" stop-color="#9dbfe0"/><stop offset="1" stop-color="#8fb3d8"/></linearGradient><filter id="${u}b" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="-5" dy="6" stdDeviation="4" flood-color="#33527a" flood-opacity=".45"/></filter><radialGradient id="${u}h"><stop offset="0" stop-color="#e2553f"/><stop offset="1" stop-color="#e2553f" stop-opacity="0"/></radialGradient><clipPath id="${u}m"><path d="${mat}"/></clipPath><clipPath id="${u}t"><path d="${than}"/></clipPath></defs><rect width="240" height="240" fill="url(#${u}n)"/><path d="M-10 90L110-10H170L-10 160z" fill="#fff" opacity=".14"/><g filter="url(#${u}b)">${sauT}${o(than,ao,3.6)}<g clip-path="url(#${u}t)"><g fill="${k.slice(1)}">${hoa}</g><path d="M146 146Q166 176 152 200Q146 220 154 240H190V146z" fill="#000" opacity=".14"/><path d="M96 152Q120 184 144 152L150 156Q122 196 90 156z" fill="#000" opacity=".12"/><path d="M70 188Q84 196 92 212Q80 204 70 202zM170 186Q152 194 144 208Q158 202 170 200zM76 232Q96 218 118 226Q96 224 84 236z" fill="#000" opacity=".13"/><path d="M82 172Q78 186 82 200" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3"/>${so_&&q?`<text x="120" y="${['cham','khoanh','tim','anh','quyen'].includes(dang)?-99:212}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="30" fill="${vien}" stroke="${ao}" stroke-width="5" paint-order="stroke">${so_}</text>`:''}</g>${ne(than,V,3.6)}${o(`M${f(120-Math.min(20,J*.5))} 122L98 152Q120 172 142 152L${f(120+Math.min(20,J*.5))} 122z`,da,3)}<path d="M${f(121-Math.min(20,J*.5))} 136Q120 156 ${f(119+Math.min(20,J*.5))} 134L140 151Q130 160 120 161Q108 158 100 150z" fill="${dd}"/>${cf('V')?`<path d="M97 150L120 180L143 150Q120 172 97 150z" fill="${dd}"/>`+ne('M96 150L120 180L144 150',V,11.500)+ne('M96 150L120 180L144 150',vien,6):ne('M96 150Q120 178 144 150',V,11.500)+ne('M96 150Q120 178 144 150',vien,6)}${['cham','khoanh','tim','anh','quyen'].includes(dang)?truocT+dau:dau+truocT}</g></svg>`};
 BHC.MAT.co=n=>!!P[n];
 })();
