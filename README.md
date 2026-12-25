@@ -27,6 +27,6 @@
 ## Phát hành bản mới
 
 1. Sửa hoặc thêm bài, chạy `node tools/check.js`, phải ra `0 lỗi`.
-2. Mở `sw.js`, tăng số trong `bhc-v23` lên một đơn vị.
+2. Mở `sw.js`, tăng số trong `bhc-v24` lên một đơn vị.
 3. Đẩy lên nhánh `main`. GitHub Pages tự cập nhật sau một, hai phút.
 4. Máy đã cài sẽ nhận bản mới ở lần mở có mạng. Tiến độ của bé nằm trong trình duyệt nên không mất.

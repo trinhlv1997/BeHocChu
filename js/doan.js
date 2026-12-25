@@ -4,7 +4,7 @@ const W=BHC.NUOC,CT=BHC.CT,CC=Object.keys(W),nm=c=>W[c]?.n||BHC.DTQ[c],
  flag=c=>`<img class="fl" src="${BHC.CO[c]}" alt="" draggable="false">`,
  map=c=>`<svg class="hdn" viewBox="0 0 200 200" role="img" aria-label="Hình một đất nước"><path fill-rule="evenodd" d="${BHC.HINH[c]}"/></svg>`,
  // hình cầu thủ; mo: độ mờ 0–3; q: mặc áo đội tuyển
- mat=(x,mo=0,q)=>`<span class="ctm cb${mo}"><img alt="Hình vẽ một cầu thủ" src="data:image/svg+xml,${encodeURIComponent(BHC.MAT(x.n,q&&x.q))}"></span>`,
+ mat=(x,mo=0,q)=>`<span class="ctm cb${mo}"><img alt="Hình vẽ một cầu thủ" src="data:image/svg+xml,${encodeURIComponent(BHC.MAT(x.n,q&&x.q,x.s))}"></span>`,
  up1=s=>s[0].toUpperCase()+s.slice(1);
 // áo đội tuyển; không truyền mã nước thì ra áo bí mật
 const ao=(q,n)=>{const [a,b,k='']=(q?BHC.AO[q]:'#c9c4dd #4a4470').split(' '),c=k.slice(1),P='M62 22 84 14q16 14 32 0l22 8 40 30-20 30-18-10v104H60V72L42 82 22 52z';
