@@ -18,7 +18,7 @@
 - `content/*.js`: nội dung bài học, tách khỏi giao diện. Cách thêm bài: [content/README.md](content/README.md).
 - `js/registry.js` danh sách môn và mức. `js/qgen.js` tạo câu hỏi từ nội dung. `js/logic.js` câu tư duy, tranh tô màu, tranh tập vẽ. `js/sound.js` nhạc cụ do máy tạo. `js/play.js` các khung câu hỏi. `js/games.js` tám trò chơi: cho thú ăn, đi chợ, tìm từ ẩn, robot tìm sao, nhớ nhạc, tinh mắt, cờ ca-rô, ô ăn quan. `js/world.js` bản đồ môn, bài học, ôn tập, trò chơi, thành tích, báo cáo. `css/world.css` giao diện.
 - Ôn tập: câu trả lời sai được ghi theo từng kiến thức, hỏi lại từ ngày hôm sau cho tới khi trả lời đúng đủ số lần. Bài đã học được nhắc lại sau 1, 3, 7, 14, 30 ngày.
-- `js/doan.js`: hai trò Đoán quốc gia và Đoán cầu thủ, mỗi trò 10 mức. Dữ liệu ở `content/nuoc.js`. `content/co.js` chứa lá cờ từ [flag-icons](https://github.com/lipis/flag-icons) (giấy phép MIT, © Panayiotis Lipiridis) và hình đất nước từ Natural Earth (phạm vi công cộng). Phần cầu thủ chỉ dùng tên và thông tin công khai; hình hoạt hình vẽ bằng mã trong `js/mat.js`, không dùng ảnh hay logo.
+- `js/doan.js`: hai trò Đoán quốc gia và Đoán cầu thủ, mỗi trò 10 mức. Dữ liệu ở `content/nuoc.js`. `content/co.js` chứa lá cờ từ [flag-icons](https://github.com/lipis/flag-icons) (giấy phép MIT, © Panayiotis Lipiridis) và hình đất nước từ Natural Earth (phạm vi công cộng). Phần cầu thủ chỉ dùng tên và thông tin công khai; chân dung vẽ bằng mã trong `js/mat.js`, không dùng ảnh hay logo.
 
 ## Truyện trước khi ngủ
 
@@ -27,6 +27,6 @@
 ## Phát hành bản mới
 
 1. Sửa hoặc thêm bài, chạy `node tools/check.js`, phải ra `0 lỗi`.
-2. Mở `sw.js`, tăng số trong `bhc-v21` lên một đơn vị.
+2. Mở `sw.js`, tăng số trong `bhc-v22` lên một đơn vị.
 3. Đẩy lên nhánh `main`. GitHub Pages tự cập nhật sau một, hai phút.
 4. Máy đã cài sẽ nhận bản mới ở lần mở có mạng. Tiến độ của bé nằm trong trình duyệt nên không mất.

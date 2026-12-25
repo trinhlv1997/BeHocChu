@@ -58,7 +58,7 @@ for(const x of 'jp Tokyo|kr Seoul|th Bangkok|us Washington D.C.|gb London|fr Par
 BHC.CODE='id pl sg|nl fr ru|it ie mx|de be|no is dk se fi|au nz gb|vn cn ma tr|jp kr|pl id ch|co be de|nl ru hr|se ua|fr it ie|cn vn tr sg|nz au us|in ie it|pe ca ch'.split('|').map(x=>x.split(' '));
 
 // BHC.CT: mã nước~tên~vị trí~số áo ở đội tuyển (trống nếu có nhiều số)~độ quen~3 gợi ý, từ khó tới dễ.
-// Chỉ dùng thông tin đã ổn định, không ghi câu lạc bộ hiện tại vì cầu thủ hay chuyển đội. Hình hoạt hình vẽ trong js/mat.js, thêm cầu thủ thì thêm một dòng ở đó.
+// Chỉ dùng thông tin đã ổn định, không ghi câu lạc bộ hiện tại vì cầu thủ hay chuyển đội. Chân dung vẽ trong js/mat.js, thêm cầu thủ thì thêm một dòng ở đó.
 BHC.DTQ={'gb-eng':'Anh','gb-wls':'Xứ Wales',uy:'Uruguay',sn:'Senegal',ci:'Bờ Biển Ngà',cm:'Cameroon',cr:'Costa Rica'};
 BHC.CT=`vn~Nguyễn Quang Hải~tiền vệ~19~1~Anh có cái chân trái rất khéo|Anh đoạt Quả bóng vàng Việt Nam năm 2018|Anh sút phạt ghi bàn trên sân đầy tuyết ở Thường Châu
 vn~Nguyễn Công Phượng~tiền đạo~10~1~Anh quê ở Nghệ An|Anh lớn lên từ học viện bóng đá Hoàng Anh Gia Lai|Anh nổi tiếng với những pha rê bóng từ thời đội U19
